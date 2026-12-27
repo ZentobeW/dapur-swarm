@@ -139,6 +139,38 @@ class ShiftVarianceLog(Base):
     created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
 
 
+class LiveOrderLog(Base):
+    __tablename__ = "live_order_logs"
+
+    order_id = Column(String(40), primary_key=True)
+    hub_id = Column(String(32), nullable=False, index=True)
+    sku_code = Column(String(40), nullable=False)
+    brand_name = Column(String(100), nullable=False)
+    channel_name = Column(String(64), nullable=False)
+    qty_units = Column(Integer, nullable=False, default=1)
+    net_revenue_idr = Column(Integer, nullable=False)
+    net_profit_idr = Column(Integer, nullable=False)
+    chicken_used_kg = Column(Float, nullable=False)
+    sambal_used_kg = Column(Float, nullable=False)
+    fefo_batches_used_json = Column(Text, nullable=False, default="[]")
+    created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
+class WebhookDeliveryLog(Base):
+    __tablename__ = "webhook_delivery_logs"
+
+    delivery_id = Column(String(40), primary_key=True)
+    hub_id = Column(String(32), nullable=False, index=True)
+    run_id = Column(String(40), nullable=False)
+    target_url = Column(String(240), nullable=False)
+    http_status = Column(Integer, nullable=False)
+    hmac_verified = Column(Integer, nullable=False, default=1)
+    latency_ms = Column(Float, nullable=False, default=0.0)
+    hmac_signature = Column(String(128), nullable=False)
+    response_snippet = Column(Text, nullable=False, default="")
+    created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
 def init_db() -> None:
     """Create tables and seed synthetic Kemang Hub demo data if empty."""
     Base.metadata.create_all(bind=engine)
@@ -154,10 +186,11 @@ def seed_kemang_hub(db: Session) -> None:
     db.query(KitchenHub).filter_by(hub_id="HUB-KEMANG-01").delete()
     db.query(InventoryFifoBatch).filter_by(hub_id="HUB-KEMANG-01").delete()
     db.query(PosChannelSkuCap).filter_by(hub_id="HUB-KEMANG-01").delete()
+    db.query(LiveOrderLog).filter_by(hub_id="HUB-KEMANG-01").delete()
 
     hub = KitchenHub(
         hub_id="HUB-KEMANG-01",
-        name="Kemang Hub — Jakarta Selatan",
+        name="Kemang Hub - Jakarta Selatan",
         city="Jakarta Selatan",
         fryer_max_orders_per_hr=95,
         shift_hours=2.5,
@@ -312,6 +345,21 @@ def serialize_state(db: Session, hub_id: str = "HUB-KEMANG-01") -> dict[str, Any
         .limit(5)
         .all()
     )
+    live_orders = (
+        db.query(LiveOrderLog)
+        .filter_by(hub_id=hub_id)
+        .order_by(LiveOrderLog.created_at.desc())
+        .limit(12)
+        .all()
+    )
+    all_live_orders = db.query(LiveOrderLog).filter_by(hub_id=hub_id).all()
+    webhook_deliveries = (
+        db.query(WebhookDeliveryLog)
+        .filter_by(hub_id=hub_id)
+        .order_by(WebhookDeliveryLog.created_at.desc())
+        .limit(6)
+        .all()
+    )
 
     return {
         "hub": {
@@ -381,5 +429,42 @@ def serialize_state(db: Session, hub_id: str = "HUB-KEMANG-01") -> dict[str, Any
                 "created_at": v.created_at.isoformat(),
             }
             for v in variance_logs
+        ],
+        "live_orders_summary": {
+            "total_orders": len(all_live_orders),
+            "total_units": sum(o.qty_units for o in all_live_orders),
+            "total_revenue_idr": sum(o.net_revenue_idr for o in all_live_orders),
+            "total_profit_idr": sum(o.net_profit_idr for o in all_live_orders),
+            "total_chicken_kg": round(sum(o.chicken_used_kg for o in all_live_orders), 2),
+        },
+        "live_orders": [
+            {
+                "order_id": o.order_id,
+                "sku_code": o.sku_code,
+                "brand_name": o.brand_name,
+                "channel_name": o.channel_name,
+                "qty_units": o.qty_units,
+                "net_revenue_idr": o.net_revenue_idr,
+                "net_profit_idr": o.net_profit_idr,
+                "chicken_used_kg": o.chicken_used_kg,
+                "sambal_used_kg": o.sambal_used_kg,
+                "fefo_batches_used": json.loads(o.fefo_batches_used_json),
+                "created_at": o.created_at.isoformat(),
+            }
+            for o in live_orders
+        ],
+        "webhook_deliveries": [
+            {
+                "delivery_id": w.delivery_id,
+                "run_id": w.run_id,
+                "target_url": w.target_url,
+                "http_status": w.http_status,
+                "hmac_verified": bool(w.hmac_verified),
+                "latency_ms": w.latency_ms,
+                "hmac_signature": w.hmac_signature,
+                "response_snippet": w.response_snippet,
+                "created_at": w.created_at.isoformat(),
+            }
+            for w in webhook_deliveries
         ],
     }

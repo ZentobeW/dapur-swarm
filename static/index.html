@@ -30,6 +30,7 @@
           <button type="button" class="seg-btn is-active" data-mode="simple" aria-pressed="true">Umum</button>
           <button type="button" class="seg-btn" data-mode="tech" aria-pressed="false">Teknis</button>
         </div>
+        <button type="button" id="btn-open-menu" class="btn btn-ghost">Kelola Menu</button>
         <button type="button" id="btn-open-variance" class="btn btn-ghost">Timbang 22:00</button>
         <button type="button" id="btn-reset-demo" class="btn btn-ghost">Reset</button>
         <button type="button" id="btn-open-commit-dialog" class="btn btn-emerald">
@@ -97,7 +98,10 @@
         <section class="zone" aria-labelledby="h-chiller">
           <div class="zone-head">
             <h1 id="h-chiller" class="zone-title">Stok Chiller Kemang</h1>
-            <span class="zone-meta mono" id="hub-shrinkage-chip">Total 70 kg · Susut 8%</span>
+            <div class="zone-right">
+              <span class="zone-meta mono" id="hub-shrinkage-chip">Total 70 kg · Susut 8%</span>
+              <button type="button" id="btn-open-add-batch" class="link-btn">+ Stok Masuk</button>
+            </div>
           </div>
           <div id="chiller-tanks" class="chiller-strip">
             <p class="muted">Memuat stok kulkas...</p>
@@ -217,10 +221,16 @@
             </div>
             <h3 class="promo-title">Hujan Hemat 2-Pack</h3>
             <p class="promo-desc">2x Ayam Crispy + Nasi + Sambal Dasar hangat siap antar area Kemang.</p>
-            <div class="promo-prices">
-              <strong class="price-now mono" id="promo-price-now">Rp 57.800</strong>
-              <span class="price-old mono">Rp 68.000</span>
+            <div class="promo-foot">
+              <div class="promo-prices">
+                <strong class="price-now mono" id="promo-price-now">Rp 57.800</strong>
+                <span class="price-old mono" id="promo-price-old">Rp 68.000</span>
+              </div>
+              <button type="button" id="btn-sim-rescue-order" class="btn btn-amber-soft btn-compact">
+                Simulasi 1 Order Masuk
+              </button>
             </div>
+            <p id="order-feedback-line" class="promo-feedback" role="status"></p>
           </div>
 
           <!-- Open Key-Value Ojol Quotas (Zero Nested Boxes!) -->
@@ -232,13 +242,39 @@
             <ul id="store-channel-list" class="kv-list"></ul>
           </div>
 
-          <!-- Clean WhatsApp Broadcast Draft -->
+          <!-- Live FEFO Order Feed (Zero Nested Boxes) -->
           <div class="open-section">
             <div class="sub-head">
-              <span class="sub-title">Pesan Broadcast WhatsApp</span>
-              <button type="button" id="btn-copy-wa" class="link-btn">Salin pesan</button>
+              <span class="sub-title">Order Masuk Live (Potong FEFO)</span>
+              <span class="sub-meta mono" id="live-orders-meta">0 order · Rp 0</span>
             </div>
-            <blockquote id="wa-draft-text" class="wa-quote"></blockquote>
+            <div id="live-orders-list" class="orders-feed">
+              <p class="muted">Belum ada order masuk. Klik Simulasi 1 Order Masuk di atas untuk melihat stok batch kritis terpotong otomatis.</p>
+            </div>
+          </div>
+
+          <!-- Real HMAC-SHA256 Webhook Delivery Proof -->
+          <div class="open-section">
+            <div class="sub-head">
+              <span class="sub-title">Bukti Eksekusi Webhook POS</span>
+              <span class="pill pill-neutral mono" id="webhook-verify-badge">Siap Uji</span>
+            </div>
+            <form id="webhook-test-form" class="webhook-form">
+              <label for="webhook-target-input" class="input-hint">Tujuan Webhook (kosongkan = Mock POS Verifier bawaan)</label>
+              <div class="webhook-row">
+                <input
+                  id="webhook-target-input"
+                  type="url"
+                  spellcheck="false"
+                  placeholder="https://webhook.site/... (opsional)"
+                >
+                <button type="submit" id="btn-fire-webhook" class="btn btn-emerald-soft btn-compact">
+                  Kirim &amp; Verifikasi
+                </button>
+              </div>
+            </form>
+            <p id="webhook-verify-detail" class="muted mono"></p>
+            <pre id="webhook-live-pre" class="code-box tech-only" hidden></pre>
           </div>
 
           <!-- Committed Output Strip -->
@@ -267,7 +303,10 @@
           </div>
 
           <div id="parsed-bar" class="open-section" hidden>
-            <span class="sub-title">Aturan yang Ditangkap dari Catatan</span>
+            <div class="sub-head">
+              <span class="sub-title">Aturan yang Ditangkap dari Catatan</span>
+              <span class="sub-meta mono" id="parser-mode-badge"></span>
+            </div>
             <ul id="parsed-signals-list" class="parsed-list"></ul>
           </div>
 
@@ -335,6 +374,122 @@
     <div id="audit-history-list" class="history-list">
       <p class="muted">Belum ada shift yang diterapkan.</p>
     </div>
+  </dialog>
+
+  <!-- Native Add Incoming Stock Batch Dialog -->
+  <dialog id="batch-add-dialog" aria-labelledby="batch-add-title" closedby="any">
+    <div class="dialog-head">
+      <h1 id="batch-add-title" class="dialog-title">Terima Stok Masuk Chiller</h1>
+      <form method="dialog">
+        <button value="close" class="btn btn-ghost">Tutup</button>
+      </form>
+    </div>
+    <p class="dialog-copy">Catat kiriman bahan baru dari supplier. Solver LP otomatis menghitung ulang alokasi 4 brand.</p>
+    <form id="batch-add-form" class="variance-form">
+      <div class="mini-field">
+        <label for="add-batch-ingredient">Jenis Bahan</label>
+        <select id="add-batch-ingredient" class="field-select">
+          <option value="CHICKEN_THIGH">Paha Ayam Fillet (Rp 46.000/kg)</option>
+          <option value="SAMBAL_BASE">Sambal Dasar Bawang &amp; Cabai (Rp 32.000/kg)</option>
+        </select>
+      </div>
+      <div class="mini-field">
+        <label for="add-batch-name">Label Batch (Opsional)</label>
+        <input id="add-batch-name" type="text" spellcheck="false" placeholder="Contoh: Paha Ayam Fillet (Kiriman Sore)">
+      </div>
+      <div class="var-row">
+        <div class="mini-field">
+          <label for="add-batch-qty">Berat Masuk (kg)</label>
+          <input id="add-batch-qty" type="number" step="0.5" min="0.5" max="200" value="10" required>
+        </div>
+        <div class="mini-field">
+          <label for="add-batch-hours">Masa Tahan (jam)</label>
+          <input id="add-batch-hours" type="number" step="1" min="2" max="168" value="36" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-emerald btn-full">Simpan Stok Masuk</button>
+      <p id="batch-add-feedback" class="feedback-ok" role="status"></p>
+    </form>
+  </dialog>
+
+  <!-- Native Edit / Waste Chiller Batch Dialog -->
+  <dialog id="batch-edit-dialog" aria-labelledby="batch-edit-title" closedby="any">
+    <div class="dialog-head">
+      <h1 id="batch-edit-title" class="dialog-title">Koreksi Batch Chiller</h1>
+      <form method="dialog">
+        <button value="close" class="btn btn-ghost">Tutup</button>
+      </form>
+    </div>
+    <p id="batch-edit-meta" class="dialog-copy mono"></p>
+    <form id="batch-edit-form" class="variance-form">
+      <input type="hidden" id="edit-batch-id">
+      <div class="var-row">
+        <div class="mini-field">
+          <label for="edit-batch-qty">Sisa Berat (kg)</label>
+          <input id="edit-batch-qty" type="number" step="0.1" min="0" max="200" required>
+        </div>
+        <div class="mini-field">
+          <label for="edit-batch-hours">Sisa Tahan (jam)</label>
+          <input id="edit-batch-hours" type="number" step="1" min="1" max="168" required>
+        </div>
+      </div>
+      <div class="mini-field">
+        <label for="edit-batch-waste">Kurangi Bahan Rusak / Buang (kg, opsional)</label>
+        <input id="edit-batch-waste" type="number" step="0.1" min="0" max="200" value="0">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="btn-delete-batch" class="btn btn-danger-ghost">Hapus Batch</button>
+        <button type="submit" class="btn btn-emerald">Simpan Koreksi</button>
+      </div>
+      <p id="batch-edit-feedback" class="feedback-ok" role="status"></p>
+    </form>
+  </dialog>
+
+  <!-- Native Menu & Commission Manager Dialog -->
+  <dialog id="menu-dialog" aria-labelledby="menu-dialog-title" closedby="any">
+    <div class="dialog-head">
+      <h1 id="menu-dialog-title" class="dialog-title">Kelola Menu, Resep &amp; Komisi</h1>
+      <form method="dialog">
+        <button value="close" class="btn btn-ghost">Tutup</button>
+      </form>
+    </div>
+    <p class="dialog-copy">Ubah harga jual, komisi channel, atau gramasi ayam per porsi. Margin bersih dan PPN 11% dihitung ulang otomatis oleh solver LP.</p>
+    <div id="menu-sku-tabs" class="chip-row" role="tablist" aria-label="Pilih menu untuk diedit"></div>
+    <form id="menu-edit-form" class="variance-form" style="margin-top: 12px;">
+      <input type="hidden" id="menu-sku-code">
+      <div class="var-row">
+        <div class="mini-field">
+          <label for="menu-price">Harga Jual (Rp)</label>
+          <input id="menu-price" type="number" step="1" min="10000" max="300000" required>
+        </div>
+        <div class="mini-field">
+          <label for="menu-comm">Komisi Channel (%)</label>
+          <input id="menu-comm" type="number" step="0.5" min="0" max="45" required>
+        </div>
+      </div>
+      <div class="var-row">
+        <div class="mini-field">
+          <label for="menu-pack">Biaya Kemasan &amp; Lain (Rp)</label>
+          <input id="menu-pack" type="number" step="1" min="0" max="100000" required>
+        </div>
+        <div class="mini-field">
+          <label for="menu-demand">Estimasi Permintaan (porsi)</label>
+          <input id="menu-demand" type="number" step="1" min="5" max="500" required>
+        </div>
+      </div>
+      <div class="var-row">
+        <div class="mini-field">
+          <label for="menu-chicken-kg">Takaran Ayam / Porsi (kg)</label>
+          <input id="menu-chicken-kg" type="number" step="0.01" min="0.05" max="1.0" required>
+        </div>
+        <div class="mini-field">
+          <label for="menu-sambal-kg">Takaran Sambal / Porsi (kg)</label>
+          <input id="menu-sambal-kg" type="number" step="0.01" min="0.01" max="0.5" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-emerald btn-full">Simpan Perubahan Menu</button>
+      <p id="menu-edit-feedback" class="feedback-ok" role="status"></p>
+    </form>
   </dialog>
 
   <script src="/static/app.js" defer></script>

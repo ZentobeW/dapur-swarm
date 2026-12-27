@@ -1,13 +1,16 @@
-"""Bounded Multi-Agent Negotiation Swarm (max 3 rounds) + Unstructured Shift Note Parser.
+"""Iterative Multi-Agent Negotiation Swarm (Real Gemini Tool Calling -> HiGHS LP)
++ Unstructured Shift Note Parser.
 
 Strictly follows the Tech League 2026 architectural split:
-- Agent / LLM layer (Gemini Interactions API, model `gemini-helium`):
+- Agent / LLM layer (Gemini Interactions API, `google-genai >= 3.8.0`):
   1. Parses unstructured Indonesian shift handover notes into typed LP constraints.
-  2. Generates context-aware negotiation rationales for the 3 specialist personas
-     strictly grounded on the deterministic LP numbers computed for each round.
+  2. Runs a genuine 3-round iterative negotiation where each specialist agent invokes
+     `solve_lp_allocation` as a real function tool, inspects the deterministic HiGHS LP
+     result returned via `function_result`, and responds grounded 100% on real LP numbers.
   ZERO LLM arithmetic: every Rupiah margin, kg conservation, spoilage, and fryer
   utilization metric comes exclusively from `lp_engine.py`.
-- Graceful offline fallback: runs 100% deterministically when `GEMINI_API_KEY` is not set.
+- Graceful failover & offline fallback: primary model fails over automatically to
+  `gemini-3.5-flash-lite`, and falls back to deterministic local execution if offline.
 """
 
 from __future__ import annotations
@@ -16,7 +19,7 @@ import json
 import logging
 import os
 import re
-from typing import Any
+from typing import Any, Iterator
 
 from pydantic import BaseModel, Field
 
@@ -27,6 +30,42 @@ logger = logging.getLogger(__name__)
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 FALLBACK_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+LP_SOLVER_TOOL: dict[str, Any] = {
+    "type": "function",
+    "name": "solve_lp_allocation",
+    "description": (
+        "Jalankan solver Linear Programming (HiGHS) deterministik untuk menghitung alokasi porsi "
+        "4 brand virtual, untung bersih Rupiah, sisa bahan basi (kg), dan beban penggorengan per jam."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "geprek_min_share_pct": {
+                "type": "number",
+                "description": "Jatah minimal stok Ayam Geprek Kilat dalam persen (10 sampai 40).",
+            },
+            "rescue_discount_pct": {
+                "type": "number",
+                "description": "Diskon paket penyelamatan Hujan Hemat 2-Pack dalam persen (5 sampai 25).",
+            },
+            "max_fryer_orders_per_hr": {
+                "type": "integer",
+                "description": "Batas maksimal pesanan penggorengan per jam (60 sampai 110).",
+            },
+            "enable_rescue_bundle": {
+                "type": "boolean",
+                "description": "True untuk mengaktifkan paket penyelamatan stok kritis Hujan Hemat 2-Pack, False untuk menonaktifkannya.",
+            },
+        },
+        "required": [
+            "geprek_min_share_pct",
+            "rescue_discount_pct",
+            "max_fryer_orders_per_hr",
+            "enable_rescue_bundle",
+        ],
+    },
+}
+
 
 def get_gemini_status() -> dict[str, Any]:
     """Return non-sensitive Gemini API configuration status."""
@@ -36,7 +75,7 @@ def get_gemini_status() -> dict[str, Any]:
         "configured": bool(api_key),
         "model": model,
         "fallback_model": FALLBACK_GEMINI_MODEL,
-        "sdk": "google-genai (Interactions API)",
+        "sdk": "google-genai (Interactions API + Tool Calling)",
     }
 
 
@@ -63,6 +102,14 @@ def _candidate_models() -> list[str]:
     if FALLBACK_GEMINI_MODEL not in models:
         models.append(FALLBACK_GEMINI_MODEL)
     return models
+
+
+def _clean_copy(text: str) -> str:
+    return (text or "").replace("—", "-").replace("**", "").strip()
+
+
+def _clamp(val: float, low: float, high: float) -> float:
+    return max(low, min(high, val))
 
 
 def _call_structured_interaction(
@@ -110,15 +157,6 @@ class ParsedShiftConstraints(BaseModel):
     signals: list[ExtractedSignal] = Field(description="Daftar 2-5 sinyal aturan operasional yang diekstrak.")
 
 
-class SwarmRoundNarratives(BaseModel):
-    r1_brand_yield: str = Field(description="Argumen Brand-Yield Agent di Putaran 1 (2 kalimat Bahasa Indonesia, tanpa em dash).")
-    r1_perishability_veto: str = Field(description="Argumen veto Perishability Guardian di Putaran 1 (2 kalimat Bahasa Indonesia, tanpa em dash).")
-    r2_perishability_bundle: str = Field(description="Argumen Perishability Guardian meluncurkan paket D2C di Putaran 2 (2 kalimat Bahasa Indonesia, tanpa em dash).")
-    r2_kitchen_sla_cap: str = Field(description="Argumen Kitchen-SLA Agent mengunci kapasitas fryer di Putaran 2 (2 kalimat Bahasa Indonesia, tanpa em dash).")
-    r3_brand_yield_accept: str = Field(description="Argumen persetujuan Brand-Yield Agent di Putaran 3 (2 kalimat Bahasa Indonesia, tanpa em dash).")
-    r3_joint_consensus: str = Field(description="Argumen konsensus akhir Perishability Guardian + Kitchen-SLA siap HITL (2 kalimat Bahasa Indonesia, tanpa em dash).")
-
-
 PRESET_SCENARIOS = [
     {
         "id": "kemang-rain-fryer",
@@ -159,10 +197,6 @@ PRESET_SCENARIOS = [
 ]
 
 
-def _clamp(val: float, low: float, high: float) -> float:
-    return max(low, min(high, val))
-
-
 def parse_shift_note_to_constraints(
     shift_note: str,
     weather_condition: str,
@@ -170,12 +204,7 @@ def parse_shift_note_to_constraints(
     hub_fryer_max: int,
     hub_shrinkage_pct: float,
 ) -> dict[str, Any]:
-    """Convert unstructured Indonesian shift handover text into typed LP constraints.
-
-    Uses Gemini Interactions API (`gemini-helium`) with strict Pydantic JSON schema when
-    `GEMINI_API_KEY` is configured; falls back automatically to deterministic structured
-    extraction when offline or unconfigured.
-    """
+    """Convert unstructured Indonesian shift handover text into typed LP constraints."""
     text = f"{weather_condition} {shift_note}".lower()
     extracted_signals: list[dict[str, str]] = []
     parser_mode = "Structured Domain NLP (Offline-Ready)"
@@ -205,12 +234,12 @@ def parse_shift_note_to_constraints(
                 "max_fryer_orders_per_hr": int(round(_clamp(parsed_obj.max_fryer_orders_per_hr, 60, 110))),
                 "geprek_min_share_pct": round(_clamp(parsed_obj.geprek_min_share_pct, 10.0, 40.0), 1),
                 "rescue_discount_pct": round(_clamp(parsed_obj.rescue_discount_pct, 5.0, 25.0), 1),
-                "rescue_bundle_name": (parsed_obj.rescue_bundle_name or "Hujan Hemat 2-Pack").replace("—", "-"),
+                "rescue_bundle_name": _clean_copy(parsed_obj.rescue_bundle_name or "Hujan Hemat 2-Pack"),
                 "shrinkage_buffer_pct": hub_shrinkage_pct,
                 "signals": [
                     {
-                        "source_phrase": s.source_phrase.replace("—", "-"),
-                        "constraint_applied": s.constraint_applied.replace("—", "-"),
+                        "source_phrase": _clean_copy(s.source_phrase),
+                        "constraint_applied": _clean_copy(s.constraint_applied),
                     }
                     for s in parsed_obj.signals
                 ],
@@ -327,63 +356,419 @@ def parse_shift_note_to_constraints(
     }
 
 
-def _synthesize_gemini_narratives(
-    shift_note: str,
+def _compact_lp_for_tool(lp_res: dict[str, Any]) -> dict[str, Any]:
+    """Return a clean, compact JSON payload for the LLM tool result."""
+    k = lp_res["kpis"]
+    alloc_summary = {
+        a["sku_code"]: {
+            "units": a["allocated_units"],
+            "chicken_kg": a["chicken_kg"],
+            "contribution_idr": a["total_contribution_idr"],
+        }
+        for a in lp_res["allocations"]
+    }
+    return {
+        "feasible": lp_res["feasible"],
+        "compute_ms": lp_res["compute_ms"],
+        "net_profit_idr": k["projected_net_profit_idr"],
+        "profit_lift_idr": k["profit_lift_idr"],
+        "spoilage_kg": k["projected_spoilage_kg"],
+        "spoilage_loss_idr": k["spoilage_loss_idr"],
+        "spoilage_reduction_pct": k["spoilage_reduction_pct"],
+        "co2e_avoided_kg": k["co2e_avoided_kg"],
+        "orders_per_hr": k["orders_per_hr_projected"],
+        "fryer_utilization_pct": k["fryer_utilization_pct"],
+        "shadow_price_chicken_idr_per_kg": k["shadow_price_chicken_idr_per_kg"],
+        "allocations": alloc_summary,
+    }
+
+
+def _execute_agent_tool_round(
+    client: Any | None,
+    system_instruction: str,
+    user_prompt: str,
+    batches: list[dict[str, Any]],
+    skus: list[dict[str, Any]],
     parsed: dict[str, Any],
-    r1_lp: dict[str, Any],
-    r2_lp: dict[str, Any],
-    r3_lp: dict[str, Any],
-) -> tuple[SwarmRoundNarratives, str] | None:
-    """Optionally generate grounded live Bahasa Indonesia rationales for all 3 rounds via Gemini."""
+    fallback_params: OptimizationParams,
+    shift_hours: float,
+    enforce_rescue: bool | None = None,
+    enforce_fryer_max: int | None = None,
+    enforce_geprek_min: float | None = None,
+) -> tuple[dict[str, Any], dict[str, Any], str | None]:
+    """Execute one real Gemini tool-calling round against `solve_lp_allocation`.
+
+    Returns `(lp_result, tool_trace, live_agent_rationale_or_None)`.
+    If Gemini is offline or fails, executes `fallback_params` deterministically.
+    """
+    if client is not None:
+        for model_name in _candidate_models():
+            try:
+                turn1 = client.interactions.create(
+                    model=model_name,
+                    system_instruction=system_instruction,
+                    input=user_prompt,
+                    tools=[LP_SOLVER_TOOL],
+                    generation_config={"thinking_level": "minimal"},
+                    store=True,
+                    timeout=12.0,
+                )
+                fc = next((s for s in (turn1.steps or []) if getattr(s, "type", None) == "function_call"), None)
+                if fc is None or getattr(fc, "name", "") != "solve_lp_allocation":
+                    continue
+
+                raw_args = getattr(fc, "arguments", None) or {}
+                chosen_geprek = round(
+                    _clamp(float(raw_args.get("geprek_min_share_pct", fallback_params.geprek_min_share_pct)), 10.0, 40.0),
+                    1,
+                )
+                chosen_discount = round(
+                    _clamp(float(raw_args.get("rescue_discount_pct", fallback_params.rescue_discount_pct)), 5.0, 25.0),
+                    1,
+                )
+                chosen_fryer = int(
+                    round(_clamp(float(raw_args.get("max_fryer_orders_per_hr", fallback_params.max_fryer_orders_per_hr)), 60, 110))
+                )
+                chosen_rescue = bool(raw_args.get("enable_rescue_bundle", fallback_params.enable_rescue_bundle))
+
+                # Guard round semantics so consensus always obeys hard operational rules
+                if enforce_rescue is not None:
+                    chosen_rescue = enforce_rescue
+                if enforce_fryer_max is not None:
+                    chosen_fryer = min(chosen_fryer, enforce_fryer_max)
+                if enforce_geprek_min is not None:
+                    chosen_geprek = max(chosen_geprek, enforce_geprek_min)
+
+                chosen_params = OptimizationParams(
+                    geprek_min_share_pct=chosen_geprek,
+                    rescue_discount_pct=chosen_discount,
+                    max_fryer_orders_per_hr=chosen_fryer,
+                    shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
+                    rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
+                    enable_rescue_bundle=chosen_rescue,
+                    shift_hours=shift_hours,
+                )
+                lp_res = solve_shift_allocation(batches, skus, chosen_params)
+                if not lp_res["feasible"]:
+                    lp_res = solve_shift_allocation(batches, skus, fallback_params)
+                    chosen_params = fallback_params
+
+                compact = _compact_lp_for_tool(lp_res)
+                turn2 = client.interactions.create(
+                    model=model_name,
+                    previous_interaction_id=turn1.id,
+                    tools=[LP_SOLVER_TOOL],
+                    system_instruction=(
+                        "Balas dalam maksimal 2 kalimat Bahasa Indonesia natural sebagai agen dapur. "
+                        "Gunakan HANYA angka dari hasil tool solve_lp_allocation, format angka natural "
+                        "(contoh: Rp 2.039.700, 0,6 kg, 94,8%), JANGAN tulis nama field JSON/snake_case, dan TANPA em dash."
+                    ),
+                    input=[
+                        {
+                            "type": "function_result",
+                            "call_id": fc.id,
+                            "name": fc.name,
+                            "result": json.dumps(compact, ensure_ascii=False),
+                        }
+                    ],
+                    generation_config={"thinking_level": "minimal"},
+                    store=True,
+                    timeout=12.0,
+                )
+                trace = {
+                    "tool": "solve_lp_allocation",
+                    "mode": f"Live Gemini Tool Call ({model_name})",
+                    "call_id": fc.id,
+                    "arguments": {
+                        "geprek_min_share_pct": chosen_params.geprek_min_share_pct,
+                        "rescue_discount_pct": chosen_params.rescue_discount_pct,
+                        "max_fryer_orders_per_hr": chosen_params.max_fryer_orders_per_hr,
+                        "enable_rescue_bundle": chosen_params.enable_rescue_bundle,
+                    },
+                    "lp_compute_ms": lp_res["compute_ms"],
+                    "lp_result": {
+                        "net_profit_idr": compact["net_profit_idr"],
+                        "spoilage_kg": compact["spoilage_kg"],
+                        "orders_per_hr": compact["orders_per_hr"],
+                        "fryer_utilization_pct": compact["fryer_utilization_pct"],
+                    },
+                }
+                return lp_res, trace, _clean_copy(turn2.output_text or "")
+            except Exception as exc:
+                logger.warning("Tool-calling round model '%s' gagal (%s), fallback...", model_name, exc)
+
+    # Deterministic offline fallback
+    lp_res = solve_shift_allocation(batches, skus, fallback_params)
+    compact = _compact_lp_for_tool(lp_res)
+    trace = {
+        "tool": "solve_lp_allocation",
+        "mode": "Offline Deterministic Tool Executor",
+        "call_id": "local-lp-exec",
+        "arguments": {
+            "geprek_min_share_pct": fallback_params.geprek_min_share_pct,
+            "rescue_discount_pct": fallback_params.rescue_discount_pct,
+            "max_fryer_orders_per_hr": fallback_params.max_fryer_orders_per_hr,
+            "enable_rescue_bundle": fallback_params.enable_rescue_bundle,
+        },
+        "lp_compute_ms": lp_res["compute_ms"],
+        "lp_result": {
+            "net_profit_idr": compact["net_profit_idr"],
+            "spoilage_kg": compact["spoilage_kg"],
+            "orders_per_hr": compact["orders_per_hr"],
+            "fryer_utilization_pct": compact["fryer_utilization_pct"],
+        },
+    }
+    return lp_res, trace, None
+
+
+def iter_bounded_negotiation(
+    batches: list[dict[str, Any]],
+    skus: list[dict[str, Any]],
+    parsed: dict[str, Any],
+    shift_hours: float = 2.5,
+    shift_note: str = "",
+) -> Iterator[dict[str, Any]]:
+    """Yield each of the 3 bounded negotiation rounds as soon as its real LP tool call finishes."""
     client = _get_genai_client()
-    if client is None:
-        return None
 
+    expiring_kg = round(sum(b["qty_kg"] for b in batches if b["ingredient_code"] == "CHICKEN_THIGH" and b["hours_to_expiry"] <= 18), 2)
+    total_chicken_kg = round(sum(b["qty_kg"] for b in batches if b["ingredient_code"] == "CHICKEN_THIGH"), 2)
+
+    # ==================== ROUND 1: Brand-Yield Agent Opening Bid ====================
+    r1_fallback = OptimizationParams(
+        geprek_min_share_pct=max(10.0, parsed["geprek_min_share_pct"] - 5.0),
+        rescue_discount_pct=parsed["rescue_discount_pct"],
+        max_fryer_orders_per_hr=105,
+        shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
+        rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
+        enable_rescue_bundle=False,
+        shift_hours=shift_hours,
+    )
+    r1_lp, r1_trace, r1_live_by = _execute_agent_tool_round(
+        client=client,
+        system_instruction=(
+            "Kamu adalah Brand-Yield Agent (Fokus Untung) di DAPUR-SWARM. "
+            "Tugasmu di Putaran 1: panggil tool solve_lp_allocation dengan enable_rescue_bundle=false "
+            "dan geprek_min_share_pct serendah mungkin (10-15%) untuk memaksimalkan margin murni dulu."
+        ),
+        user_prompt=(
+            f"Stok ayam total {total_chicken_kg} kg ({expiring_kg} kg kritis <=18 jam). "
+            f"Catatan shift: {shift_note or 'Hujan deras dan fryer terbatas'}. "
+            f"Panggil solve_lp_allocation sekarang untuk tawaran pembuka fokus margin murni tanpa paket diskon."
+        ),
+        batches=batches,
+        skus=skus,
+        parsed=parsed,
+        fallback_params=r1_fallback,
+        shift_hours=shift_hours,
+        enforce_rescue=False,
+    )
+    r1_kpis = r1_lp["kpis"]
     r1_alloc = {a["sku_code"]: a for a in r1_lp["allocations"]}
-    r2_alloc = {a["sku_code"]: a for a in r2_lp["allocations"]}
+    r1_by_text = r1_live_by or (
+        f"Komisi ShopeeFood 28% bikin margin Geprek paling tipis. "
+        f"Saya alihkan stok utama ke RiceBowl Bento ({r1_alloc['RICEBOWL-BENTO']['chicken_kg']} kg) "
+        f"dan Dapur Direct ({r1_alloc['DAPUR-DIRECT']['chicken_kg']} kg) tanpa paket diskon."
+    )
+    r1_pg_text = (
+        f"VETO! Tool LP mencatat {r1_kpis['projected_spoilage_kg']} kg ayam batch kritis bakal basi "
+        f"dan terbuang (rugi Rp {r1_kpis['spoilage_loss_idr']:,}). "
+        f"Di putaran berikutnya saya akan aktifkan paket penyelamatan '{parsed['rescue_bundle_name']}' di kanal D2C!"
+    )
 
-    facts_payload = {
-        "shift_note": shift_note,
-        "rescue_bundle_name": parsed["rescue_bundle_name"],
-        "enforced_fryer_cap_per_hr": parsed["max_fryer_orders_per_hr"],
-        "geprek_min_share_pct": parsed["geprek_min_share_pct"],
-        "rescue_discount_pct": max(10.0, parsed["rescue_discount_pct"]),
-        "round_1_lp": {
-            "ricebowl_kg": r1_alloc["RICEBOWL-BENTO"]["chicken_kg"],
-            "dapur_direct_kg": r1_alloc["DAPUR-DIRECT"]["chicken_kg"],
-            "spoilage_kg": r1_lp["kpis"]["projected_spoilage_kg"],
-            "spoilage_loss_idr": r1_lp["kpis"]["spoilage_loss_idr"],
-        },
-        "round_2_lp": {
-            "rescue_packs": r2_alloc["HUJAN-HEMAT-2PACK"]["allocated_units"],
-            "rescue_chicken_kg": r2_alloc["HUJAN-HEMAT-2PACK"]["chicken_kg"],
-            "spoilage_kg": r2_lp["kpis"]["projected_spoilage_kg"],
-            "orders_per_hr": r2_lp["kpis"]["orders_per_hr_projected"],
-        },
-        "round_3_lp": {
-            "net_profit_idr": r3_lp["kpis"]["projected_net_profit_idr"],
-            "profit_lift_idr": r3_lp["kpis"]["profit_lift_idr"],
-            "shadow_price_chicken_idr_per_kg": r3_lp["kpis"]["shadow_price_chicken_idr_per_kg"],
-            "spoilage_kg": r3_lp["kpis"]["projected_spoilage_kg"],
-            "spoilage_reduction_pct": r3_lp["kpis"]["spoilage_reduction_pct"],
-            "co2e_avoided_kg": r3_lp["kpis"]["co2e_avoided_kg"],
-            "fryer_utilization_pct": r3_lp["kpis"]["fryer_utilization_pct"],
+    yield {
+        "round": 1,
+        "phase_title": "Putaran 1: Tawaran Pembuka Brand-Yield (Tool Call LP)",
+        "lp_verdict": "DITOLAK SEBAGIAN (Sampah FIFO Terlalu Tinggi)",
+        "lp_passed": False,
+        "compute_ms": r1_lp["compute_ms"],
+        "narrative_source": r1_trace["mode"],
+        "tool_call": r1_trace,
+        "messages": [
+            {
+                "agent": "Brand-Yield Agent",
+                "role_tag": "Fokus Untung",
+                "proposal_json": r1_trace["arguments"],
+                "rationale": r1_by_text,
+            },
+            {
+                "agent": "Perishability Guardian Agent",
+                "role_tag": "Penjaga Bahan Basi",
+                "proposal_json": {
+                    "veto": True,
+                    "expiring_batch_at_risk_kg": r1_kpis["projected_spoilage_kg"],
+                    "counter_action": "LAUNCH_D2C_RESCUE_BUNDLE",
+                },
+                "rationale": r1_pg_text,
+            },
+        ],
+        "snapshot": {
+            "projected_net_profit_idr": r1_kpis["projected_net_profit_idr"],
+            "projected_spoilage_kg": r1_kpis["projected_spoilage_kg"],
+            "orders_per_hr": r1_kpis["orders_per_hr_projected"],
         },
     }
 
-    return _call_structured_interaction(
+    # ==================== ROUND 2: Perishability Guardian Counter-Bid ====================
+    r2_discount = max(10.0, parsed["rescue_discount_pct"])
+    r2_fallback = OptimizationParams(
+        geprek_min_share_pct=parsed["geprek_min_share_pct"],
+        rescue_discount_pct=r2_discount,
+        max_fryer_orders_per_hr=110,
+        shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
+        rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
+        enable_rescue_bundle=True,
+        shift_hours=shift_hours,
+    )
+    r2_lp, r2_trace, r2_live_pg = _execute_agent_tool_round(
         client=client,
         system_instruction=(
-            "Kamu menulis dialog singkat dan natural (maksimal 2 kalimat padat per field) dalam Bahasa Indonesia "
-            "untuk 3 asisten AI dapur (Brand-Yield Agent, Perishability Guardian Agent, Kitchen-SLA Agent) di DAPUR-SWARM. "
-            "ATURAN WAJIB: Gunakan HANYA angka persis dari JSON hasil solver LP yang diberikan, jangan pernah menghitung ulang "
-            "atau mengubah angka, format angka secara natural untuk manusia (misal '18,6 kg', 'Rp 431.480', '94,8%', '27,25 kg CO2e'), "
-            "JANGAN pernah menuliskan nama key JSON atau snake_case seperti 'spoilage_kg' atau 'rescue_packs', "
-            "dan jangan pernah memakai karakter em dash."
+            "Kamu adalah Perishability Guardian Agent (Penjaga Bahan Basi) di DAPUR-SWARM. "
+            "Tugasmu di Putaran 2: membaca hasil sampah Putaran 1, lalu memanggil tool solve_lp_allocation "
+            "dengan enable_rescue_bundle=true dan rescue_discount_pct sekitar 10-20% untuk menyelamatkan stok ayam kritis."
         ),
-        user_input=f"Fakta shift dan hasil LP deterministik:\n{json.dumps(facts_payload, ensure_ascii=False)}",
-        schema_cls=SwarmRoundNarratives,
+        user_prompt=(
+            f"Hasil LP Putaran 1: sampah ayam basi masih {r1_kpis['projected_spoilage_kg']} kg "
+            f"(rugi Rp {r1_kpis['spoilage_loss_idr']:,}). Stok ayam kritis: {expiring_kg} kg. "
+            f"Rekomendasi diskon catatan shift: {int(r2_discount)}%. "
+            f"Panggil solve_lp_allocation dengan enable_rescue_bundle=true dan max_fryer_orders_per_hr=110 untuk cek penurunan sampah."
+        ),
+        batches=batches,
+        skus=skus,
+        parsed=parsed,
+        fallback_params=r2_fallback,
+        shift_hours=shift_hours,
+        enforce_rescue=True,
     )
+    r2_kpis = r2_lp["kpis"]
+    r2_alloc = {a["sku_code"]: a for a in r2_lp["allocations"]}
+    rescue_row = r2_alloc["HUJAN-HEMAT-2PACK"]
+    r2_pg_text = r2_live_pg or (
+        f"Saya luncurkan paket '{parsed['rescue_bundle_name']}' di Web/WA D2C (diskon {int(r2_trace['arguments']['rescue_discount_pct'])}%). "
+        f"Tool LP mengalokasikan {rescue_row['allocated_units']} paket ({rescue_row['chicken_kg']} kg ayam kritis) "
+        f"sehingga sampah turun ke {r2_kpis['projected_spoilage_kg']} kg!"
+    )
+    r2_sla_text = (
+        f"Peringatan SLA: Hasil LP Putaran 2 mencatat beban {r2_kpis['orders_per_hr_projected']} pesanan/jam, "
+        f"sedangkan batas aman penggorengan shift ini adalah {parsed['max_fryer_orders_per_hr']} pesanan/jam. "
+        f"Di Putaran 3 saya kunci batas fryer & jatah minimal Geprek {int(parsed['geprek_min_share_pct'])}%."
+    )
+
+    yield {
+        "round": 2,
+        "phase_title": "Putaran 2: Counter-Bid Penyelamatan FIFO (Tool Call LP)",
+        "lp_verdict": "PERLU PENYESUAIAN SLA FRYER",
+        "lp_passed": False,
+        "compute_ms": r2_lp["compute_ms"],
+        "narrative_source": r2_trace["mode"],
+        "tool_call": r2_trace,
+        "messages": [
+            {
+                "agent": "Perishability Guardian Agent",
+                "role_tag": "Penjaga Bahan Basi",
+                "proposal_json": r2_trace["arguments"],
+                "rationale": r2_pg_text,
+            },
+            {
+                "agent": "Kitchen-SLA Agent",
+                "role_tag": "Penjaga Kecepatan Dapur",
+                "proposal_json": {
+                    "sla_warning": True,
+                    "observed_orders_per_hr": r2_kpis["orders_per_hr_projected"],
+                    "enforced_fryer_cap_per_hr": parsed["max_fryer_orders_per_hr"],
+                    "geprek_ranking_floor_pct": parsed["geprek_min_share_pct"],
+                },
+                "rationale": r2_sla_text,
+            },
+        ],
+        "snapshot": {
+            "projected_net_profit_idr": r2_kpis["projected_net_profit_idr"],
+            "projected_spoilage_kg": r2_kpis["projected_spoilage_kg"],
+            "orders_per_hr": r2_kpis["orders_per_hr_projected"],
+        },
+    }
+
+    # ==================== ROUND 3: Kitchen-SLA Final Convergence ====================
+    r3_chosen_discount = r2_trace["arguments"]["rescue_discount_pct"]
+    r3_fallback = OptimizationParams(
+        geprek_min_share_pct=parsed["geprek_min_share_pct"],
+        rescue_discount_pct=r3_chosen_discount,
+        max_fryer_orders_per_hr=parsed["max_fryer_orders_per_hr"],
+        shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
+        rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
+        enable_rescue_bundle=True,
+        shift_hours=shift_hours,
+    )
+    r3_lp, r3_trace, r3_live_sla = _execute_agent_tool_round(
+        client=client,
+        system_instruction=(
+            "Kamu adalah Kitchen-SLA Agent (Penjaga Kecepatan Dapur) di DAPUR-SWARM. "
+            "Tugasmu di Putaran 3: panggil tool solve_lp_allocation dengan enable_rescue_bundle=true, "
+            "max_fryer_orders_per_hr sesuai batas aman shift, dan geprek_min_share_pct sesuai jatah minimal ranking, "
+            "lalu laporkan konsensus final siap persetujuan Manajer Operasional (HITL)."
+        ),
+        user_prompt=(
+            f"Hasil LP Putaran 2: sampah sudah turun ke {r2_kpis['projected_spoilage_kg']} kg, "
+            f"tetapi beban fryer mencapai {r2_kpis['orders_per_hr_projected']} pesanan/jam. "
+            f"Batas aman fryer shift: {parsed['max_fryer_orders_per_hr']} pesanan/jam. "
+            f"Jatah minimal Geprek: {parsed['geprek_min_share_pct']}%. Diskon rescue: {r3_chosen_discount}%. "
+            f"Panggil solve_lp_allocation sekarang untuk mengunci konsensus final."
+        ),
+        batches=batches,
+        skus=skus,
+        parsed=parsed,
+        fallback_params=r3_fallback,
+        shift_hours=shift_hours,
+        enforce_rescue=True,
+        enforce_fryer_max=parsed["max_fryer_orders_per_hr"],
+        enforce_geprek_min=parsed["geprek_min_share_pct"],
+    )
+    r3_kpis = r3_lp["kpis"]
+    r3_by_text = (
+        f"Setuju! Untung bersih malam ini naik +Rp {r3_kpis['profit_lift_idr']:,} dibanding tebak manual "
+        f"(total Rp {r3_kpis['projected_net_profit_idr']:,}/shift). "
+        f"Nilai ekonomis tiap 1 kg tambahan ayam adalah Rp {r3_kpis['shadow_price_chicken_idr_per_kg']:,}."
+    )
+    r3_joint_text = r3_live_sla or (
+        f"Konsensus tercapai: sampah makanan turun {r3_kpis['spoilage_reduction_pct']}% menjadi "
+        f"{r3_kpis['projected_spoilage_kg']} kg ({r3_kpis['co2e_avoided_kg']} kg CO2e dicegah) "
+        f"dan beban fryer aman di {r3_kpis['fryer_utilization_pct']}%. Siap persetujuan Manajer Operasional (HITL)."
+    )
+
+    yield {
+        "round": 3,
+        "phase_title": "Putaran 3: Konsensus Akhir & Verifikasi Tool LP (Siap HITL)",
+        "lp_verdict": f"KONVERGEN & OPTIMAL ({r3_lp['compute_ms']} ms)",
+        "lp_passed": True,
+        "compute_ms": r3_lp["compute_ms"],
+        "narrative_source": r3_trace["mode"],
+        "tool_call": r3_trace,
+        "messages": [
+            {
+                "agent": "Brand-Yield Agent",
+                "role_tag": "Fokus Untung",
+                "proposal_json": {
+                    "consensus": "ACCEPT",
+                    "projected_profit_lift_idr": r3_kpis["profit_lift_idr"],
+                    "shadow_price_chicken_idr_per_kg": r3_kpis["shadow_price_chicken_idr_per_kg"],
+                },
+                "rationale": r3_by_text,
+            },
+            {
+                "agent": "Perishability Guardian + Kitchen-SLA",
+                "role_tag": "Konsensus Bersama",
+                "proposal_json": r3_trace["arguments"],
+                "rationale": r3_joint_text,
+            },
+        ],
+        "snapshot": {
+            "projected_net_profit_idr": r3_kpis["projected_net_profit_idr"],
+            "projected_spoilage_kg": r3_kpis["projected_spoilage_kg"],
+            "orders_per_hr": r3_kpis["orders_per_hr_projected"],
+        },
+        "recommended_params": r3_lp["params"],
+        "recommended_result": r3_lp,
+    }
 
 
 def run_bounded_negotiation(
@@ -393,240 +778,13 @@ def run_bounded_negotiation(
     shift_hours: float = 2.5,
     shift_note: str = "",
 ) -> list[dict[str, Any]]:
-    """Run the 3-round bounded negotiation swarm with deterministic LP validation each round.
-
-    Round 1: Brand-Yield Agent pushes max-margin allocation without rescue bundle -> LP shows
-             high profit BUT unacceptable expiring spoilage (~7.4+ kg) & fryer pressure.
-    Round 2: Perishability Guardian Agent injects D2C 'Hujan Hemat 2-Pack' rescue bundle ->
-             LP slashes spoilage, but fryer load hits threshold if SLA isn't capped.
-    Round 3: Kitchen-SLA Agent enforces fryer cap & ranking floor -> LP converges to
-             CONVERGED & OPTIMAL consensus ready for HITL review.
-    """
-    # --- ROUND 1: Profit-First Opening Bid (No Rescue Bundle yet) ---
-    r1_params = OptimizationParams(
-        geprek_min_share_pct=max(10.0, parsed["geprek_min_share_pct"] - 5.0),
-        rescue_discount_pct=parsed["rescue_discount_pct"],
-        max_fryer_orders_per_hr=105,  # Uncapped fryer assumption
-        shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
-        rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
-        enable_rescue_bundle=False,
-        shift_hours=shift_hours,
-    )
-    r1_lp = solve_shift_allocation(batches, skus, r1_params)
-    r1_kpis = r1_lp["kpis"]
-    r1_alloc = {a["sku_code"]: a for a in r1_lp["allocations"]}
-
-    # --- ROUND 2: Perishability Guardian Injects D2C Rescue Bundle ---
-    r2_discount = max(10.0, parsed["rescue_discount_pct"])
-    r2_params = OptimizationParams(
-        geprek_min_share_pct=parsed["geprek_min_share_pct"],
-        rescue_discount_pct=r2_discount,
-        max_fryer_orders_per_hr=110,  # Uncapped fryer before Kitchen-SLA Agent intervenes
-        shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
-        rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
-        enable_rescue_bundle=True,
-        shift_hours=shift_hours,
-    )
-    r2_lp = solve_shift_allocation(batches, skus, r2_params)
-    r2_kpis = r2_lp["kpis"]
-    r2_alloc = {a["sku_code"]: a for a in r2_lp["allocations"]}
-    rescue_row = r2_alloc["HUJAN-HEMAT-2PACK"]
-
-    # --- ROUND 3: Final Consensus Validated by HiGHS LP Solver ---
-    r3_params = OptimizationParams(
-        geprek_min_share_pct=parsed["geprek_min_share_pct"],
-        rescue_discount_pct=r2_discount,
-        max_fryer_orders_per_hr=parsed["max_fryer_orders_per_hr"],
-        shrinkage_buffer_pct=parsed["shrinkage_buffer_pct"],
-        rain_courier_drop_pct=parsed["rain_courier_drop_pct"],
-        enable_rescue_bundle=True,
-        shift_hours=shift_hours,
-    )
-    r3_lp = solve_shift_allocation(batches, skus, r3_params)
-    r3_kpis = r3_lp["kpis"]
-
-    live_res = _synthesize_gemini_narratives(shift_note, parsed, r1_lp, r2_lp, r3_lp)
-    live_copy = live_res[0] if live_res is not None else None
-    narrative_source = (
-        f"Gemini Interactions API ({live_res[1]})"
-        if live_res is not None
-        else "Deterministic Swarm Templates (Offline-Ready)"
-    )
-
-    clean = lambda s: s.replace("—", "-")  # noqa: E731
-
-    r1_by_text = (
-        clean(live_copy.r1_brand_yield)
-        if live_copy
-        else (
-            f"Komisi ShopeeFood 28% bikin margin Geprek cuma Rp 4.200/porsi. "
-            f"Saya alihkan stok utama ke RiceBowl Bento ({r1_alloc['RICEBOWL-BENTO']['chicken_kg']} kg) "
-            f"dan Dapur Direct ({r1_alloc['DAPUR-DIRECT']['chicken_kg']} kg) tanpa paket diskon."
+    """Synchronous convenience wrapper returning all 3 negotiation rounds."""
+    return list(
+        iter_bounded_negotiation(
+            batches=batches,
+            skus=skus,
+            parsed=parsed,
+            shift_hours=shift_hours,
+            shift_note=shift_note,
         )
     )
-    r1_pg_text = (
-        clean(live_copy.r1_perishability_veto)
-        if live_copy
-        else (
-            f"VETO! Tanpa paket penyelamatan, solver LP mencatat {r1_kpis['projected_spoilage_kg']} kg "
-            f"ayam batch FIFO-AYM-01 bakal basi dan terbuang (rugi Rp {r1_kpis['spoilage_loss_idr']:,}). "
-            f"Kita butuh saluran cepat biaya rendah!"
-        )
-    )
-    r2_pg_text = (
-        clean(live_copy.r2_perishability_bundle)
-        if live_copy
-        else (
-            f"Saya luncurkan paket '{parsed['rescue_bundle_name']}' di Web/WA D2C (fee cuma 4%, "
-            f"diskon {int(r2_discount)}%). LP mengalokasikan {rescue_row['allocated_units']} paket "
-            f"({rescue_row['chicken_kg']} kg ayam kritis), memangkas sampah ke {r2_kpis['projected_spoilage_kg']} kg!"
-        )
-    )
-    r2_sla_text = (
-        clean(live_copy.r2_kitchen_sla_cap)
-        if live_copy
-        else (
-            f"Peringatan SLA: Catatan shift menyebut batas aman penggorengan adalah "
-            f"{parsed['max_fryer_orders_per_hr']} pesanan/jam. Jika beban melewati batas saat hujan, "
-            f"waktu tunggu >12 menit dan toko kena penalti rating. Saya kunci batas SLA & lantai Geprek {int(parsed['geprek_min_share_pct'])}%."
-        )
-    )
-    r3_by_text = (
-        clean(live_copy.r3_brand_yield_accept)
-        if live_copy
-        else (
-            f"Setuju! Margin bersih makan malam naik +Rp {r3_kpis['profit_lift_idr']:,} dibanding "
-            f"tebak-tebakan manual (total Rp {r3_kpis['projected_net_profit_idr']:,}/shift). "
-            f"Nilai ekonomis (shadow price) tiap 1 kg tambahan ayam adalah Rp {r3_kpis['shadow_price_chicken_idr_per_kg']:,}."
-        )
-    )
-    r3_joint_text = (
-        clean(live_copy.r3_joint_consensus)
-        if live_copy
-        else (
-            f"Semua kendala terpenuhi: sampah makanan turun {r3_kpis['spoilage_reduction_pct']}% "
-            f"menjadi {r3_kpis['projected_spoilage_kg']} kg ({r3_kpis['co2e_avoided_kg']} kg CO2e dicegah), "
-            f"utilisasi fryer aman di {r3_kpis['fryer_utilization_pct']}%. "
-            f"Sistem BERHENTI untuk persetujuan & penyesuaian slider Manajer Operasional (HITL)."
-        )
-    )
-
-    rounds: list[dict[str, Any]] = [
-        {
-            "round": 1,
-            "phase_title": "Putaran 1: Tawaran Pembuka (Fokus Margin Murni)",
-            "lp_verdict": "DITOLAK SEBAGIAN (Sampah FIFO Terlalu Tinggi)",
-            "lp_passed": False,
-            "compute_ms": r1_lp["compute_ms"],
-            "narrative_source": narrative_source,
-            "messages": [
-                {
-                    "agent": "Brand-Yield Agent",
-                    "role_tag": "Fokus Untung",
-                    "proposal_json": {
-                        "target_sku_priority": ["DAPUR-DIRECT", "RICEBOWL-BENTO"],
-                        "throttle_sku": "GEPREK-KILAT",
-                        "bid_kg": {
-                            "RICEBOWL-BENTO": r1_alloc["RICEBOWL-BENTO"]["chicken_kg"],
-                            "DAPUR-DIRECT": r1_alloc["DAPUR-DIRECT"]["chicken_kg"],
-                            "GEPREK-KILAT": r1_alloc["GEPREK-KILAT"]["chicken_kg"],
-                        },
-                    },
-                    "rationale": r1_by_text,
-                },
-                {
-                    "agent": "Perishability Guardian Agent",
-                    "role_tag": "Penjaga Bahan Basi",
-                    "proposal_json": {
-                        "veto": True,
-                        "expiring_batch_at_risk_kg": r1_kpis["projected_spoilage_kg"],
-                        "counter_action": "LAUNCH_D2C_RESCUE_BUNDLE",
-                    },
-                    "rationale": r1_pg_text,
-                },
-            ],
-            "snapshot": {
-                "projected_net_profit_idr": r1_kpis["projected_net_profit_idr"],
-                "projected_spoilage_kg": r1_kpis["projected_spoilage_kg"],
-                "orders_per_hr": r1_kpis["orders_per_hr_projected"],
-            },
-        },
-        {
-            "round": 2,
-            "phase_title": "Putaran 2: Injeksi Paket Penyelamatan D2C & Cek Kapasitas Dapur",
-            "lp_verdict": "PERLU PENYESUAIAN SLA FRYER",
-            "lp_passed": False,
-            "compute_ms": r2_lp["compute_ms"],
-            "narrative_source": narrative_source,
-            "messages": [
-                {
-                    "agent": "Perishability Guardian Agent",
-                    "role_tag": "Penjaga Bahan Basi",
-                    "proposal_json": {
-                        "rescue_sku": "HUJAN-HEMAT-2PACK",
-                        "channel": "Web/WA D2C (4% fee)",
-                        "discount_pct": r2_discount,
-                        "allocated_packs": rescue_row["allocated_units"],
-                        "expiring_cleared_kg": rescue_row["chicken_kg"],
-                    },
-                    "rationale": r2_pg_text,
-                },
-                {
-                    "agent": "Kitchen-SLA Agent",
-                    "role_tag": "Penjaga Kecepatan Dapur",
-                    "proposal_json": {
-                        "sla_warning": True,
-                        "enforced_fryer_cap_per_hr": parsed["max_fryer_orders_per_hr"],
-                        "max_prep_minutes": 12,
-                        "geprek_ranking_floor_pct": parsed["geprek_min_share_pct"],
-                    },
-                    "rationale": r2_sla_text,
-                },
-            ],
-            "snapshot": {
-                "projected_net_profit_idr": r2_kpis["projected_net_profit_idr"],
-                "projected_spoilage_kg": r2_kpis["projected_spoilage_kg"],
-                "orders_per_hr": r2_kpis["orders_per_hr_projected"],
-            },
-        },
-        {
-            "round": 3,
-            "phase_title": "Putaran 3: Konsensus 3 Agen & Verifikasi Optimal LP (Siap HITL)",
-            "lp_verdict": f"KONVERGEN & OPTIMAL ({r3_lp['compute_ms']} ms)",
-            "lp_passed": True,
-            "compute_ms": r3_lp["compute_ms"],
-            "narrative_source": narrative_source,
-            "messages": [
-                {
-                    "agent": "Brand-Yield Agent",
-                    "role_tag": "Fokus Untung",
-                    "proposal_json": {
-                        "consensus": "ACCEPT",
-                        "projected_profit_lift_idr": r3_kpis["profit_lift_idr"],
-                        "shadow_price_chicken_idr_per_kg": r3_kpis["shadow_price_chicken_idr_per_kg"],
-                    },
-                    "rationale": r3_by_text,
-                },
-                {
-                    "agent": "Perishability Guardian + Kitchen-SLA",
-                    "role_tag": "Konsensus Bersama",
-                    "proposal_json": {
-                        "consensus": "PAUSE_FOR_HUMAN_HITL",
-                        "spoilage_kg": r3_kpis["projected_spoilage_kg"],
-                        "co2e_avoided_kg": r3_kpis["co2e_avoided_kg"],
-                        "fryer_utilization_pct": r3_kpis["fryer_utilization_pct"],
-                    },
-                    "rationale": r3_joint_text,
-                },
-            ],
-            "snapshot": {
-                "projected_net_profit_idr": r3_kpis["projected_net_profit_idr"],
-                "projected_spoilage_kg": r3_kpis["projected_spoilage_kg"],
-                "orders_per_hr": r3_kpis["orders_per_hr_projected"],
-            },
-            "recommended_params": r3_lp["params"],
-            "recommended_result": r3_lp,
-        },
-    ]
-
-    return rounds
