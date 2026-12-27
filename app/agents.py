@@ -24,7 +24,8 @@ from app.lp_engine import OptimizationParams, solve_shift_allocation
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_GEMINI_MODEL = "gemini-helium"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 def get_gemini_status() -> dict[str, Any]:
@@ -34,6 +35,7 @@ def get_gemini_status() -> dict[str, Any]:
     return {
         "configured": bool(api_key),
         "model": model,
+        "fallback_model": FALLBACK_GEMINI_MODEL,
         "sdk": "google-genai (Interactions API)",
     }
 
@@ -46,10 +48,52 @@ def _get_genai_client():
     try:
         from google import genai  # type: ignore
 
-        return genai.Client(api_key=api_key, http_options={"timeout": 20_000})
+        return genai.Client(
+            api_key=api_key,
+            http_options={"retry_options": {"attempts": 1}},
+        )
     except Exception as exc:
         logger.warning("Gagal inisialisasi google-genai client: %s", exc)
         return None
+
+
+def _candidate_models() -> list[str]:
+    primary = get_gemini_status()["model"]
+    models = [primary]
+    if FALLBACK_GEMINI_MODEL not in models:
+        models.append(FALLBACK_GEMINI_MODEL)
+    return models
+
+
+def _call_structured_interaction(
+    client: Any,
+    system_instruction: str,
+    user_input: str,
+    schema_cls: type[BaseModel],
+    timeout_sec: float = 12.0,
+) -> tuple[Any, str] | None:
+    """Call Gemini Interactions API with automatic fast failover across candidate models."""
+    schema_dict = schema_cls.model_json_schema()
+    for model_name in _candidate_models():
+        try:
+            interaction = client.interactions.create(
+                model=model_name,
+                system_instruction=system_instruction,
+                input=user_input,
+                generation_config={"thinking_level": "minimal"},
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": schema_dict,
+                },
+                store=False,
+                timeout=timeout_sec,
+            )
+            if interaction.output_text:
+                return schema_cls.model_validate_json(interaction.output_text), model_name
+        except Exception as exc:
+            logger.warning("Gemini model '%s' gagal (%s), mencoba fallback...", model_name, exc)
+    return None
 
 
 class ExtractedSignal(BaseModel):
@@ -138,50 +182,40 @@ def parse_shift_note_to_constraints(
 
     client = _get_genai_client()
     if client is not None:
-        model_name = get_gemini_status()["model"]
-        try:
-            interaction = client.interactions.create(
-                model=model_name,
-                system_instruction=(
-                    "Kamu adalah parser batasan operasional cloud kitchen Indonesia untuk DAPUR-SWARM. "
-                    "Ekstrak parameter numerik untuk solver Linear Programming dari catatan kepala dapur. "
-                    "Jangan mengarang angka di luar rentang wajar. Gunakan Bahasa Indonesia ringkas tanpa em dash."
-                ),
-                input=(
-                    f"Cuaca: {weather_condition}\n"
-                    f"Default penurunan kurir: {default_rain_drop_pct}%\n"
-                    f"Kapasitas default fryer hub: {hub_fryer_max} pesanan/jam\n"
-                    f"Catatan shift kepala dapur:\n{shift_note}"
-                ),
-                generation_config={"thinking_level": "minimal"},
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": ParsedShiftConstraints.model_json_schema(),
-                },
-                store=False,
-            )
-            if interaction.output_text:
-                parsed_obj = ParsedShiftConstraints.model_validate_json(interaction.output_text)
-                return {
-                    "parser_mode": f"Gemini Interactions API ({model_name})",
-                    "rain_courier_drop_pct": round(_clamp(parsed_obj.rain_courier_drop_pct, 0.0, 50.0), 1),
-                    "max_fryer_orders_per_hr": int(round(_clamp(parsed_obj.max_fryer_orders_per_hr, 60, 110))),
-                    "geprek_min_share_pct": round(_clamp(parsed_obj.geprek_min_share_pct, 10.0, 40.0), 1),
-                    "rescue_discount_pct": round(_clamp(parsed_obj.rescue_discount_pct, 5.0, 25.0), 1),
-                    "rescue_bundle_name": (parsed_obj.rescue_bundle_name or "Hujan Hemat 2-Pack").replace("—", "-"),
-                    "shrinkage_buffer_pct": hub_shrinkage_pct,
-                    "signals": [
-                        {
-                            "source_phrase": s.source_phrase.replace("—", "-"),
-                            "constraint_applied": s.constraint_applied.replace("—", "-"),
-                        }
-                        for s in parsed_obj.signals
-                    ],
-                }
-        except Exception as exc:
-            logger.warning("Gemini parser fallback ke offline NLP: %s", exc)
-            parser_mode = "Structured Domain NLP (Fallback)"
+        result = _call_structured_interaction(
+            client=client,
+            system_instruction=(
+                "Kamu adalah parser batasan operasional cloud kitchen Indonesia untuk DAPUR-SWARM. "
+                "Ekstrak parameter numerik untuk solver Linear Programming dari catatan kepala dapur. "
+                "Jangan mengarang angka di luar rentang wajar. Gunakan Bahasa Indonesia ringkas tanpa em dash."
+            ),
+            user_input=(
+                f"Cuaca: {weather_condition}\n"
+                f"Default penurunan kurir: {default_rain_drop_pct}%\n"
+                f"Kapasitas default fryer hub: {hub_fryer_max} pesanan/jam\n"
+                f"Catatan shift kepala dapur:\n{shift_note}"
+            ),
+            schema_cls=ParsedShiftConstraints,
+        )
+        if result is not None:
+            parsed_obj, used_model = result
+            return {
+                "parser_mode": f"Gemini Interactions API ({used_model})",
+                "rain_courier_drop_pct": round(_clamp(parsed_obj.rain_courier_drop_pct, 0.0, 50.0), 1),
+                "max_fryer_orders_per_hr": int(round(_clamp(parsed_obj.max_fryer_orders_per_hr, 60, 110))),
+                "geprek_min_share_pct": round(_clamp(parsed_obj.geprek_min_share_pct, 10.0, 40.0), 1),
+                "rescue_discount_pct": round(_clamp(parsed_obj.rescue_discount_pct, 5.0, 25.0), 1),
+                "rescue_bundle_name": (parsed_obj.rescue_bundle_name or "Hujan Hemat 2-Pack").replace("—", "-"),
+                "shrinkage_buffer_pct": hub_shrinkage_pct,
+                "signals": [
+                    {
+                        "source_phrase": s.source_phrase.replace("—", "-"),
+                        "constraint_applied": s.constraint_applied.replace("—", "-"),
+                    }
+                    for s in parsed_obj.signals
+                ],
+            }
+        parser_mode = "Structured Domain NLP (Fallback)"
 
     # 1. Detect rain / courier drop
     rain_drop = default_rain_drop_pct
@@ -299,13 +333,12 @@ def _synthesize_gemini_narratives(
     r1_lp: dict[str, Any],
     r2_lp: dict[str, Any],
     r3_lp: dict[str, Any],
-) -> SwarmRoundNarratives | None:
+) -> tuple[SwarmRoundNarratives, str] | None:
     """Optionally generate grounded live Bahasa Indonesia rationales for all 3 rounds via Gemini."""
     client = _get_genai_client()
     if client is None:
         return None
 
-    model_name = get_gemini_status()["model"]
     r1_alloc = {a["sku_code"]: a for a in r1_lp["allocations"]}
     r2_alloc = {a["sku_code"]: a for a in r2_lp["allocations"]}
 
@@ -338,29 +371,19 @@ def _synthesize_gemini_narratives(
         },
     }
 
-    try:
-        interaction = client.interactions.create(
-            model=model_name,
-            system_instruction=(
-                "Kamu menulis dialog singkat dan natural dalam Bahasa Indonesia untuk 3 asisten AI dapur "
-                "(Brand-Yield Agent, Perishability Guardian Agent, Kitchen-SLA Agent) di DAPUR-SWARM. "
-                "ATURAN WAJIB: Gunakan HANYA angka persis dari JSON hasil solver LP yang diberikan, "
-                "jangan pernah menghitung ulang atau mengubah angka, dan jangan pernah memakai karakter em dash."
-            ),
-            input=f"Fakta shift dan hasil LP deterministik:\n{json.dumps(facts_payload, ensure_ascii=False)}",
-            generation_config={"thinking_level": "minimal"},
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": SwarmRoundNarratives.model_json_schema(),
-            },
-            store=False,
-        )
-        if interaction.output_text:
-            return SwarmRoundNarratives.model_validate_json(interaction.output_text)
-    except Exception as exc:
-        logger.warning("Gemini swarm narrative fallback ke template deterministik: %s", exc)
-    return None
+    return _call_structured_interaction(
+        client=client,
+        system_instruction=(
+            "Kamu menulis dialog singkat dan natural (maksimal 2 kalimat padat per field) dalam Bahasa Indonesia "
+            "untuk 3 asisten AI dapur (Brand-Yield Agent, Perishability Guardian Agent, Kitchen-SLA Agent) di DAPUR-SWARM. "
+            "ATURAN WAJIB: Gunakan HANYA angka persis dari JSON hasil solver LP yang diberikan, jangan pernah menghitung ulang "
+            "atau mengubah angka, format angka secara natural untuk manusia (misal '18,6 kg', 'Rp 431.480', '94,8%', '27,25 kg CO2e'), "
+            "JANGAN pernah menuliskan nama key JSON atau snake_case seperti 'spoilage_kg' atau 'rescue_packs', "
+            "dan jangan pernah memakai karakter em dash."
+        ),
+        user_input=f"Fakta shift dan hasil LP deterministik:\n{json.dumps(facts_payload, ensure_ascii=False)}",
+        schema_cls=SwarmRoundNarratives,
+    )
 
 
 def run_bounded_negotiation(
@@ -422,10 +445,11 @@ def run_bounded_negotiation(
     r3_lp = solve_shift_allocation(batches, skus, r3_params)
     r3_kpis = r3_lp["kpis"]
 
-    live_copy = _synthesize_gemini_narratives(shift_note, parsed, r1_lp, r2_lp, r3_lp)
+    live_res = _synthesize_gemini_narratives(shift_note, parsed, r1_lp, r2_lp, r3_lp)
+    live_copy = live_res[0] if live_res is not None else None
     narrative_source = (
-        f"Gemini Interactions API ({get_gemini_status()['model']})"
-        if live_copy is not None
+        f"Gemini Interactions API ({live_res[1]})"
+        if live_res is not None
         else "Deterministic Swarm Templates (Offline-Ready)"
     )
 
