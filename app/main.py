@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -34,6 +35,7 @@ from sqlalchemy.orm import Session
 
 from app.agents import (
     PRESET_SCENARIOS,
+    get_gemini_status,
     parse_shift_note_to_constraints,
     run_bounded_negotiation,
 )
@@ -51,8 +53,11 @@ from app.database import (
 )
 from app.lp_engine import OptimizationParams, solve_shift_allocation
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
+
 WEBHOOK_SECRET = b"dapur-swarm-tech-league-2026-hmac-key"
-STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+STATIC_DIR = PROJECT_ROOT / "static"
 
 app = FastAPI(
     title="DAPUR-SWARM MVP",
@@ -122,6 +127,7 @@ def get_state(db: Session = Depends(get_db)) -> dict[str, Any]:
         "net_profit_idr": preview["kpis"]["baseline_net_profit_idr"],
         "spoilage_kg": preview["kpis"]["baseline_spoilage_kg"],
     }
+    state["gemini_status"] = get_gemini_status()
     return state
 
 
@@ -148,6 +154,7 @@ async def negotiate_stream(req: NegotiateRequest, db: Session = Depends(get_db))
         skus=state["skus"],
         parsed=parsed,
         shift_hours=hub["shift_hours"],
+        shift_note=req.shift_note,
     )
 
     async def event_generator():
