@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAPUR-SWARM: Pengatur Stok &amp; Untung Cloud Kitchen</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23065F46'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%23FFFFFF'%3EDS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-view-mode="simple">
+  <a href="#main-content" class="skip-link visually-hidden">Langsung ke konten utama</a>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Single-Row Topbar with Primary Action Naturally Anchored -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark mono" aria-hidden="true">DS</span>
+        <span class="brand-name">DAPUR-SWARM</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-loc">Kemang Hub · 14:30 WIB</span>
+        <span class="pill pill-emerald" id="hub-status-pill">Siap Dinner Rush</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Pilih tampilan umum atau teknis">
+          <button type="button" class="seg-btn is-active" data-mode="simple" aria-pressed="true">Umum</button>
+          <button type="button" class="seg-btn" data-mode="tech" aria-pressed="false">Teknis</button>
+        </div>
+        <button type="button" id="btn-open-variance" class="btn btn-ghost">Timbang 22:00</button>
+        <button type="button" id="btn-reset-demo" class="btn btn-ghost">Reset</button>
+        <button type="button" id="btn-open-commit-dialog" class="btn btn-emerald">
+          Terapkan ke Toko &amp; Dapur
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-frame">
+    <div id="global-error-banner" class="error-bar" role="alert" hidden>
+      <p id="global-error-text"></p>
+      <button type="button" id="btn-retry-load" class="btn btn-ghost">Muat Ulang</button>
+    </div>
+
+    <!-- OPEN METRICS RIBBON (Zero Forced Boxes: Pure Typography + Subtle Dividers) -->
+    <section class="metrics-ribbon" aria-label="Ringkasan performa shift malam ini">
+      <div class="metrics-inner">
+        <div class="metric">
+          <span class="metric-label">Untung Malam Ini</span>
+          <div class="metric-line">
+            <strong class="metric-num mono" id="kpi-net-profit">Rp 0</strong>
+            <span class="pill pill-emerald mono" id="kpi-profit-lift">+Rp 0 vs manual</span>
+          </div>
+          <span class="metric-sub mono" id="kpi-monthly-lift">+Rp 0 / bulan per dapur</span>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Ayam Basi Terbuang</span>
+          <div class="metric-line">
+            <strong class="metric-num mono text-emerald" id="kpi-spoilage">0 kg</strong>
+            <span class="pill pill-emerald mono" id="kpi-spoilage-pct">-0%</span>
+          </div>
+          <span class="metric-sub mono" id="kpi-co2e">0 kg CO2e dicegah malam ini</span>
+        </div>
+
+        <div class="metric">
+          <span class="metric-label">Beban Penggorengan</span>
+          <div class="metric-line">
+            <strong class="metric-num mono" id="kpi-fryer">0 / jam</strong>
+            <span class="pill pill-amber mono" id="kpi-fryer-pill">0%</span>
+          </div>
+          <div class="fryer-line-wrap">
+            <div class="fryer-track" aria-hidden="true"><div class="fryer-fill" id="kpi-fryer-bar"></div></div>
+            <span class="metric-sub mono" id="kpi-fryer-util">batas 80 / jam</span>
+          </div>
+        </div>
+
+        <div class="metric metric-meta">
+          <span class="metric-label">Status Hitung</span>
+          <span class="mono status-readout" id="solver-pill">LP Siap</span>
+          <div class="quick-links">
+            <button type="button" id="btn-apply-demo-override" class="link-btn">Coba edit demo</button>
+            <button type="button" id="btn-reset-to-agent" class="link-btn" hidden>Pakai saran AI</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN 2-COLUMN SPLIT (Left Pure White Canvas | Right Soft Neutral Live Panel) -->
+    <div class="split-canvas">
+      <!-- ==================== LEFT WORKSPACE (ZERO NESTED CARDS) ==================== -->
+      <div class="pane-left">
+        <!-- 1. Chiller Stock Inline Strip -->
+        <section class="zone" aria-labelledby="h-chiller">
+          <div class="zone-head">
+            <h1 id="h-chiller" class="zone-title">Stok Chiller Kemang</h1>
+            <span class="zone-meta mono" id="hub-shrinkage-chip">Total 70 kg · Susut 8%</span>
+          </div>
+          <div id="chiller-tanks" class="chiller-strip">
+            <p class="muted">Memuat stok kulkas...</p>
+          </div>
+        </section>
+
+        <!-- 2. Shift Situation & Run 3 AI Agents -->
+        <section class="zone" aria-labelledby="h-situation">
+          <div class="zone-head">
+            <h2 id="h-situation" class="zone-title">Situasi Shift &amp; Rapat 3 AI</h2>
+            <span class="zone-meta mono" id="weather-badge">Hujan · Kurir -25%</span>
+          </div>
+
+          <div class="preset-strip">
+            <span class="preset-caption">Skenario cepat:</span>
+            <div id="preset-buttons" class="chip-row" role="group" aria-label="Pilih skenario shift"></div>
+          </div>
+
+          <form id="negotiate-form" class="note-form">
+            <div class="input-head">
+              <label for="shift-note-input" class="input-label">Catatan Kepala Dapur</label>
+              <span class="input-hint">Tulis kendala alat, cuaca, atau stok kritis</span>
+            </div>
+
+            <div class="composer-field">
+              <textarea
+                id="shift-note-input"
+                rows="4"
+                spellcheck="false"
+                placeholder="Contoh: Fryer #2 melambat saat hujan, habiskan 14 kg ayam kritis sebelum 21:30 WIB..."
+                required
+              ></textarea>
+              <div class="composer-foot">
+                <span class="composer-note">Dibaca otomatis oleh 3 asisten AI</span>
+                <button type="submit" id="btn-run-negotiation" class="btn btn-emerald-soft btn-compact">
+                  Jalankan Rapat 3 Asisten AI
+                </button>
+              </div>
+            </div>
+
+            <div class="tech-only tech-inputs">
+              <div class="mini-field">
+                <label for="weather-input">Cuaca</label>
+                <input id="weather-input" type="text" value="Hujan Deras (18:00 WIB)" spellcheck="false" required>
+              </div>
+              <div class="mini-field mini-pct">
+                <label for="rain-drop-input">Kurir -%</label>
+                <input id="rain-drop-input" type="number" min="0" max="50" step="5" value="25" required>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. 4 Brand Virtual Allocation Rows (Clean Unboxed Hairline List) -->
+        <section class="zone" aria-labelledby="h-alloc">
+          <div class="zone-head">
+            <h2 id="h-alloc" class="zone-title">Alokasi Porsi 4 Brand Virtual</h2>
+            <span class="zone-meta mono" id="alloc-totals-meta">Memuat alokasi...</span>
+          </div>
+
+          <div id="brand-grid" class="brand-list" aria-live="polite">
+            <p class="muted">Memuat pembagian 4 merek...</p>
+          </div>
+
+          <!-- Quiet Kitchen Sliders Footer -->
+          <div class="limits-row">
+            <div class="limit-col">
+              <div class="slider-top">
+                <label for="slider-fryer">Batas kapasitas penggorengan</label>
+                <output for="slider-fryer" id="val-fryer" class="mono">80 / jam</output>
+              </div>
+              <input type="range" id="slider-fryer" min="60" max="110" step="5" value="80" aria-valuetext="80 pesanan per jam">
+            </div>
+
+            <div class="limit-col">
+              <div class="slider-top">
+                <label for="slider-shrinkage">Cadangan selisih timbang</label>
+                <output for="slider-shrinkage" id="val-shrinkage" class="mono">8%</output>
+              </div>
+              <input type="range" id="slider-shrinkage" min="0" max="15" step="1" value="8" aria-valuetext="8 persen">
+            </div>
+          </div>
+
+          <p class="tech-only tech-audit mono" id="lp-shadow-summary">
+            Audit solver HiGHS LP tampil di sini saat mode Teknis aktif.
+          </p>
+        </section>
+      </div>
+
+      <!-- ==================== RIGHT PANEL (SINGLE SOFT SURFACE, NO BOX-IN-BOX) ==================== -->
+      <aside class="pane-right" aria-label="Pratinjau toko online dan rapat 3 asisten AI">
+        <div class="underline-tabs" role="tablist" aria-label="Pilih tampilan panel kanan">
+          <button type="button" role="tab" id="tab-btn-store" class="u-tab is-active" data-side-tab="store" aria-selected="true" aria-controls="panel-store">
+            Toko Online Live
+          </button>
+          <button type="button" role="tab" id="tab-btn-debate" class="u-tab" data-side-tab="debate" aria-selected="false" aria-controls="panel-debate">
+            Rapat 3 AI
+            <span class="tab-count mono" id="debate-count-badge">0/3</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: LIVE STOREFRONT (Only 1 Focal Promo Card, Everything Else Open!) -->
+        <div id="panel-store" class="right-body" role="tabpanel" aria-labelledby="tab-btn-store">
+          <div class="store-head">
+            <div>
+              <p class="store-name">Dapur Direct · Kemang</p>
+              <p class="store-sub">Pesan langsung · Tanpa komisi aplikasi</p>
+            </div>
+            <span id="store-live-badge" class="pill pill-neutral">Pratinjau</span>
+          </div>
+
+          <!-- The ONE Earned Promo Card -->
+          <div id="store-rescue-card" class="promo-card">
+            <div class="promo-top">
+              <span class="pill pill-amber-solid mono" id="promo-status-tag">Promo Hujan -15%</span>
+              <span class="promo-left mono" id="promo-stock-txt">Tersisa 42 paket</span>
+            </div>
+            <h3 class="promo-title">Hujan Hemat 2-Pack</h3>
+            <p class="promo-desc">2x Ayam Crispy + Nasi + Sambal Dasar hangat siap antar area Kemang.</p>
+            <div class="promo-prices">
+              <strong class="price-now mono" id="promo-price-now">Rp 57.800</strong>
+              <span class="price-old mono">Rp 68.000</span>
+            </div>
+          </div>
+
+          <!-- Open Key-Value Ojol Quotas (Zero Nested Boxes!) -->
+          <div class="open-section">
+            <div class="sub-head">
+              <span class="sub-title">Batas Kuota Ojol &amp; Direct</span>
+              <span class="sub-meta mono" id="quota-summary-txt">57 / 10 / 73 porsi</span>
+            </div>
+            <ul id="store-channel-list" class="kv-list"></ul>
+          </div>
+
+          <!-- Clean WhatsApp Broadcast Draft -->
+          <div class="open-section">
+            <div class="sub-head">
+              <span class="sub-title">Pesan Broadcast WhatsApp</span>
+              <button type="button" id="btn-copy-wa" class="link-btn">Salin pesan</button>
+            </div>
+            <blockquote id="wa-draft-text" class="wa-quote"></blockquote>
+          </div>
+
+          <!-- Committed Output Strip -->
+          <div id="commit-output-box" class="commit-summary" hidden>
+            <div class="sub-head">
+              <span class="mono commit-id" id="committed-run-id">SHIFT</span>
+              <a id="btn-download-csv" href="#" class="link-btn" download>Unduh Bon CSV</a>
+            </div>
+            <p id="override-human-summary" class="muted"></p>
+
+            <div class="tech-only tech-webhook">
+              <p class="mono tech-lbl" id="webhook-meta-line">WEBHOOK HMAC-SHA256</p>
+              <pre id="webhook-json-pre" class="code-box"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 3-AGENT NEGOTIATION -->
+        <div id="panel-debate" class="right-body" role="tabpanel" aria-labelledby="tab-btn-debate" hidden>
+          <div class="store-head">
+            <div>
+              <p class="store-name">Diskusi 3 Asisten AI</p>
+              <p class="store-sub" id="debate-subline">Untung, Penjaga Bahan Basi, dan Kecepatan Dapur</p>
+            </div>
+            <span id="debate-verdict-stamp" class="pill pill-neutral">Belum Rapat</span>
+          </div>
+
+          <div id="parsed-bar" class="open-section" hidden>
+            <span class="sub-title">Aturan yang Ditangkap dari Catatan</span>
+            <ul id="parsed-signals-list" class="parsed-list"></ul>
+          </div>
+
+          <div id="rounds-tabs" class="round-pills" role="tablist" aria-label="Pilih babak rapat" hidden></div>
+
+          <div id="round-stage" class="round-stage">
+            <p class="muted">
+              Belum ada rapat berjalan. Klik <strong>Jalankan Rapat 3 Asisten AI</strong> di sebelah kiri untuk melihat negosiasi 3 babak secara langsung.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>DAPUR-SWARM · Tech League 2026 (GDG on Campus IPB University) · Seluruh data inventaris dan penjualan adalah data simulasi sintetis.</p>
+  </footer>
+
+  <!-- Native Confirmation Dialog -->
+  <dialog id="commit-dialog" aria-labelledby="commit-dialog-title" closedby="any">
+    <h1 id="commit-dialog-title" class="dialog-title">Terapkan Rencana ke Toko &amp; Dapur?</h1>
+    <p class="dialog-copy">
+      Promo <strong>Hujan Hemat 2-Pack</strong> akan aktif di Dapur Direct, kuota menu ShopeeFood &amp; GrabFood diperbarui, dan stok ayam kritis 14 kg dikunci prioritas pertama.
+    </p>
+    <dl id="dialog-summary-list" class="dialog-summary"></dl>
+    <form method="dialog" class="dialog-actions">
+      <button value="cancel" class="btn btn-ghost" autofocus>Batal</button>
+      <button value="confirm" class="btn btn-emerald">Ya, Terapkan Sekarang</button>
+    </form>
+  </dialog>
+
+  <!-- Native 15-Second End-of-Shift Variance & Audit Dialog -->
+  <dialog id="variance-dialog" aria-labelledby="variance-dialog-title" closedby="any">
+    <div class="dialog-head">
+      <h1 id="variance-dialog-title" class="dialog-title">Timbang Sisa 22:00 &amp; Arsip Shift</h1>
+      <form method="dialog">
+        <button value="close" class="btn btn-ghost">Tutup</button>
+      </form>
+    </div>
+    <p class="dialog-copy">
+      Masukkan berat sisa ayam fisik setelah dapur tutup (15 detik) agar cadangan selisih timbang otomatis terkalibrasi untuk besok.
+    </p>
+    <form id="variance-form" class="variance-form">
+      <div class="var-row">
+        <div class="mini-field">
+          <label for="var-expected">Sisa di Catatan (kg)</label>
+          <input id="var-expected" type="number" step="0.1" min="0" max="50" value="3.5" required>
+        </div>
+        <div class="mini-field">
+          <label for="var-actual">Timbangan Fisik (kg)</label>
+          <input id="var-actual" type="number" step="0.1" min="0" max="50" value="2.7" required>
+        </div>
+      </div>
+      <div class="mini-field">
+        <label for="var-note">Catatan Singkat (Opsional)</label>
+        <input id="var-note" type="text" spellcheck="false" placeholder="Contoh: Potongan ayam hari ini sedikit lebih tebal">
+      </div>
+      <button type="submit" class="btn btn-emerald btn-full">Simpan &amp; Kalibrasi Otomatis</button>
+      <p id="variance-feedback" class="feedback-ok" role="status"></p>
+    </form>
+
+    <div class="dialog-divider" aria-hidden="true"></div>
+    <h2 class="dialog-sub">Arsip Shift Tersimpan</h2>
+    <div id="audit-history-list" class="history-list">
+      <p class="muted">Belum ada shift yang diterapkan.</p>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4572 @@
+[
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "01: Open Fresh Daylight Studio (De-Boxed Final)",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "props": {
+        "fill": "#FFFFFF",
+        "clip": true
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "name": "Topbar",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 60,
+          "props": {
+            "fill": "#FFFFFF",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Topbar Hairline",
+          "x": 0,
+          "y": 59,
+          "width": 1440,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Brand Mark",
+          "x": 32,
+          "y": 14,
+          "width": 32,
+          "height": 32,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 8
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand DS",
+          "x": 32,
+          "y": 22,
+          "text": "DS",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#FFFFFF",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 32
+        },
+        {
+          "type": "text",
+          "name": "Brand Title",
+          "x": 74,
+          "y": 19,
+          "text": "DAPUR-SWARM",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand Sep",
+          "x": 196,
+          "y": 19,
+          "text": "/",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 15,
+            "fill": "#E4EAE7",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand Sub",
+          "x": 210,
+          "y": 21,
+          "text": "Kemang Hub · 14:30 WIB",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Ready Pill",
+          "x": 374,
+          "y": 18,
+          "width": 124,
+          "height": 24,
+          "props": {
+            "fill": "#E6F4EE",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Ready Pill Text",
+              "x": 6,
+              "y": 4,
+              "text": "Siap Dinner Rush",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#065F46",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 112
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Mode Toggle",
+          "x": 884,
+          "y": 13,
+          "width": 128,
+          "height": 34,
+          "props": {
+            "fill": "#F1F5F3",
+            "cornerRadius": 999
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Mode Active",
+          "x": 887,
+          "y": 16,
+          "width": 62,
+          "height": 28,
+          "props": {
+            "fill": "#FFFFFF",
+            "cornerRadius": 999
+          }
+        },
+        {
+          "type": "text",
+          "name": "Mode Umum",
+          "x": 887,
+          "y": 22,
+          "text": "Umum",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 62
+        },
+        {
+          "type": "text",
+          "name": "Mode Teknis",
+          "x": 949,
+          "y": 22,
+          "text": "Teknis",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 60
+        },
+        {
+          "type": "text",
+          "name": "Btn Timbang",
+          "x": 1028,
+          "y": 22,
+          "text": "Timbang 22:00",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Btn Reset",
+          "x": 1136,
+          "y": 22,
+          "text": "Reset",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Primary CTA",
+          "x": 1192,
+          "y": 11,
+          "width": 216,
+          "height": 38,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 8
+          }
+        },
+        {
+          "type": "text",
+          "name": "CTA Label",
+          "x": 1192,
+          "y": 21,
+          "text": "Terapkan ke Toko & Dapur",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 13,
+            "fill": "#FFFFFF",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 216
+        },
+        {
+          "type": "rectangle",
+          "name": "Metrics Ribbon Bg",
+          "x": 0,
+          "y": 60,
+          "width": 1440,
+          "height": 98,
+          "props": {
+            "fill": "#F7F9F8",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Metrics Hairline",
+          "x": 0,
+          "y": 157,
+          "width": 1440,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M1 Lbl",
+          "x": 32,
+          "y": 76,
+          "text": "Untung Malam Ini",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M1 Num",
+          "x": 32,
+          "y": 98,
+          "text": "Rp 2.039.700",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 24,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "M1 Lift",
+          "x": 224,
+          "y": 100,
+          "width": 166,
+          "height": 24,
+          "props": {
+            "fill": "#E6F4EE",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "M1 Lift Text",
+              "x": 6,
+              "y": 4,
+              "text": "+Rp 1.214.500 vs manual",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#065F46",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 154
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "M1 Sub",
+          "x": 32,
+          "y": 132,
+          "text": "+Rp 36.435.000 / bulan per dapur",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "VDiv 1",
+          "x": 436,
+          "y": 78,
+          "width": 1,
+          "height": 66,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M2 Lbl",
+          "x": 464,
+          "y": 76,
+          "text": "Ayam Basi Terbuang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M2 Num",
+          "x": 464,
+          "y": 98,
+          "text": "0.6 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 24,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "M2 Drop",
+          "x": 568,
+          "y": 100,
+          "width": 62,
+          "height": 24,
+          "props": {
+            "fill": "#E6F4EE",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "M2 Drop Text",
+              "x": 6,
+              "y": 4,
+              "text": "-94.8%",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#065F46",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 50
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "M2 Sub",
+          "x": 464,
+          "y": 132,
+          "text": "27.25 kg CO2e dicegah malam ini",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "VDiv 2",
+          "x": 772,
+          "y": 78,
+          "width": 1,
+          "height": 66,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M3 Lbl",
+          "x": 800,
+          "y": 76,
+          "text": "Beban Penggorengan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M3 Num",
+          "x": 800,
+          "y": 98,
+          "text": "79.5 / jam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 24,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "M3 Load",
+          "x": 958,
+          "y": 100,
+          "width": 56,
+          "height": 24,
+          "props": {
+            "fill": "#FEF4EA",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "M3 Load Text",
+              "x": 6,
+              "y": 4,
+              "text": "99.4%",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#8A3D0E",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 44
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "M3 Track",
+          "x": 800,
+          "y": 135,
+          "width": 130,
+          "height": 5,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "M3 Fill",
+          "x": 800,
+          "y": 135,
+          "width": 128,
+          "height": 5,
+          "props": {
+            "fill": "#8A3D0E",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "M3 Sub",
+          "x": 940,
+          "y": 130,
+          "text": "batas 80 / jam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "VDiv 3",
+          "x": 1126,
+          "y": 78,
+          "width": 1,
+          "height": 66,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M4 Lbl",
+          "x": 1154,
+          "y": 76,
+          "text": "Status Hitung",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M4 Val",
+          "x": 1154,
+          "y": 101,
+          "text": "LP Optimal · 1.2 ms",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M4 Link",
+          "x": 1154,
+          "y": 128,
+          "text": "Coba edit demo",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Right Soft Surface",
+          "x": 896,
+          "y": 158,
+          "width": 544,
+          "height": 742,
+          "props": {
+            "fill": "#F7F9F8",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Split Vertical Hairline",
+          "x": 896,
+          "y": 158,
+          "width": 1,
+          "height": 742,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z1 Title",
+          "x": 32,
+          "y": 182,
+          "text": "Stok Chiller Kemang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z1 Meta",
+          "x": 690,
+          "y": 184,
+          "text": "Total 70 kg · Susut 8%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 174
+        },
+        {
+          "type": "rectangle",
+          "name": "Ch1 Urgent",
+          "x": 32,
+          "y": 212,
+          "width": 266,
+          "height": 60,
+          "props": {
+            "fill": "#FEF4EA",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch1 Name",
+          "x": 46,
+          "y": 224,
+          "text": "Ayam (Batch Kritis)",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch1 Kg",
+          "x": 232,
+          "y": 223,
+          "text": "14 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#8A3D0E",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 52
+        },
+        {
+          "type": "text",
+          "name": "Ch1 FootL",
+          "x": 46,
+          "y": 246,
+          "text": "Prioritas 1",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 11,
+            "fill": "#8A3D0E",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch1 FootR",
+          "x": 184,
+          "y": 246,
+          "text": "tahan 16 jam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#8A3D0E",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Ch2 Sambal",
+          "x": 314,
+          "y": 212,
+          "width": 266,
+          "height": 60,
+          "props": {
+            "fill": "#F7F9F8",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch2 Name",
+          "x": 328,
+          "y": 224,
+          "text": "Sambal Dasar",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch2 Kg",
+          "x": 514,
+          "y": 223,
+          "text": "28 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 52
+        },
+        {
+          "type": "text",
+          "name": "Ch2 FootL",
+          "x": 328,
+          "y": 246,
+          "text": "Bumbu",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch2 FootR",
+          "x": 466,
+          "y": 246,
+          "text": "tahan 36 jam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Ch3 Fresh",
+          "x": 596,
+          "y": 212,
+          "width": 268,
+          "height": 60,
+          "props": {
+            "fill": "#F7F9F8",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch3 Name",
+          "x": 610,
+          "y": 224,
+          "text": "Ayam (Batch Segar)",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch3 Kg",
+          "x": 798,
+          "y": 223,
+          "text": "28 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 52
+        },
+        {
+          "type": "text",
+          "name": "Ch3 FootL",
+          "x": 610,
+          "y": 246,
+          "text": "Stok Segar",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch3 FootR",
+          "x": 750,
+          "y": 246,
+          "text": "tahan 48 jam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "ZDiv 1",
+          "x": 32,
+          "y": 286,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z2 Title",
+          "x": 32,
+          "y": 304,
+          "text": "Situasi Shift & Rapat 3 AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z2 Meta",
+          "x": 714,
+          "y": 306,
+          "text": "Hujan · Kurir -25%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 150
+        },
+        {
+          "type": "text",
+          "name": "Preset Cap",
+          "x": 32,
+          "y": 338,
+          "text": "Skenario cepat:",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Chip 1",
+          "x": 132,
+          "y": 331,
+          "width": 142,
+          "height": 28,
+          "props": {
+            "fill": "#0F172A",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Chip 1 Text",
+              "x": 6,
+              "y": 4,
+              "text": "Hujan + Fryer Error",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#FFFFFF",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 130
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Chip 2 Bg",
+          "x": 282,
+          "y": 331,
+          "width": 102,
+          "height": 28,
+          "props": {
+            "fill": "#FFFFFF",
+            "cornerRadius": 999,
+            "stroke": "#E4EAE7",
+            "strokeWeight": 1.0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Chip 2",
+          "x": 282,
+          "y": 338,
+          "text": "Ramai Gajian",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 102
+        },
+        {
+          "type": "rectangle",
+          "name": "Chip 3 Bg",
+          "x": 392,
+          "y": 331,
+          "width": 134,
+          "height": 28,
+          "props": {
+            "fill": "#FFFFFF",
+            "cornerRadius": 999,
+            "stroke": "#E4EAE7",
+            "strokeWeight": 1.0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Chip 3",
+          "x": 392,
+          "y": 338,
+          "text": "Badai + Fryer Mati",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 134
+        },
+        {
+          "type": "text",
+          "name": "Input Lbl",
+          "x": 32,
+          "y": 370,
+          "text": "Catatan Kepala Dapur",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Input Hint",
+          "x": 594,
+          "y": 371,
+          "text": "Tulis kendala alat, cuaca, atau stok kritis",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 270
+        },
+        {
+          "type": "rectangle",
+          "name": "Composer Bg",
+          "x": 32,
+          "y": 392,
+          "width": 832,
+          "height": 92,
+          "props": {
+            "fill": "#F7F9F8",
+            "cornerRadius": 12,
+            "stroke": "#D5DFDA",
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "text",
+          "name": "Note Text",
+          "x": 48,
+          "y": 405,
+          "text": "Fryer #2 melambat saat hujan. Habiskan 14 kg ayam kritis sebelum pukul 21:30 WIB agar tidak terbuang.",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left",
+            "lineHeight": 20,
+            "textAutoResize": "height"
+          },
+          "width": 800
+        },
+        {
+          "type": "rectangle",
+          "name": "Composer Foot Line",
+          "x": 32,
+          "y": 438,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Composer Note",
+          "x": 48,
+          "y": 454,
+          "text": "Dibaca otomatis oleh 3 asisten AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Btn Run AI",
+          "x": 648,
+          "y": 445,
+          "width": 204,
+          "height": 32,
+          "props": {
+            "fill": "#E6F4EE",
+            "cornerRadius": 8
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lbl Run AI",
+          "x": 648,
+          "y": 454,
+          "text": "Jalankan Rapat 3 Asisten AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 204
+        },
+        {
+          "type": "rectangle",
+          "name": "ZDiv 2",
+          "x": 32,
+          "y": 500,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z3 Title",
+          "x": 32,
+          "y": 514,
+          "text": "Alokasi Porsi 4 Brand Virtual",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z3 Meta",
+          "x": 634,
+          "y": 516,
+          "text": "182 porsi/paket · 34.4 kg ayam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 230
+        },
+        {
+          "type": "rectangle",
+          "name": "List Top",
+          "x": 32,
+          "y": 540,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Name",
+          "x": 36,
+          "y": 550,
+          "text": "Ayam Geprek Kilat",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Ch",
+          "x": 36,
+          "y": 569,
+          "text": "ShopeeFood · komisi 28%",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Qty",
+          "x": 420,
+          "y": 549,
+          "text": "57 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R1 Kg",
+          "x": 420,
+          "y": 569,
+          "text": "8.6 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R1 Prof",
+          "x": 724,
+          "y": 549,
+          "text": "Rp 239.400",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R1 Unit",
+          "x": 724,
+          "y": 569,
+          "text": "Rp 4.200 / porsi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R1 SlLbl",
+          "x": 36,
+          "y": 593,
+          "text": "Jatah minimal ShopeeFood",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R1 Track",
+          "x": 224,
+          "y": 599,
+          "width": 560,
+          "height": 4,
+          "props": {
+            "fill": "#DCE3E0",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R1 Fill",
+          "x": 224,
+          "y": 599,
+          "width": 280,
+          "height": 4,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Val",
+          "x": 804,
+          "y": 592,
+          "text": "25%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 56
+        },
+        {
+          "type": "rectangle",
+          "name": "R1 Line",
+          "x": 32,
+          "y": 620,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "R2 Name",
+          "x": 36,
+          "y": 630,
+          "text": "RiceBowl Bento",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R2 Ch",
+          "x": 36,
+          "y": 649,
+          "text": "GrabFood · komisi 24%",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R2 Qty",
+          "x": 420,
+          "y": 629,
+          "text": "10 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R2 Kg",
+          "x": 420,
+          "y": 649,
+          "text": "1.5 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R2 Prof",
+          "x": 724,
+          "y": 629,
+          "text": "Rp 89.000",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R2 Unit",
+          "x": 724,
+          "y": 649,
+          "text": "Rp 8.900 / porsi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "rectangle",
+          "name": "R2 Line",
+          "x": 32,
+          "y": 674,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "R3 Name",
+          "x": 36,
+          "y": 684,
+          "text": "Dapur Direct",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R3 Ch",
+          "x": 36,
+          "y": 703,
+          "text": "Web/WA D2C · biaya 4% · Prioritas margin tertinggi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R3 Qty",
+          "x": 420,
+          "y": 683,
+          "text": "73 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#065F46",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R3 Kg",
+          "x": 420,
+          "y": 703,
+          "text": "11.7 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R3 Prof",
+          "x": 724,
+          "y": 683,
+          "text": "Rp 1.058.500",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R3 Unit",
+          "x": 724,
+          "y": 703,
+          "text": "Rp 14.500 / porsi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#475569",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "rectangle",
+          "name": "R4 Warm Row",
+          "x": 20,
+          "y": 728,
+          "width": 856,
+          "height": 84,
+          "props": {
+            "fill": "#FEF4EA",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Name",
+          "x": 36,
+          "y": 738,
+          "text": "Hujan Hemat 2-Pack",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#8A3D0E",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Ch",
+          "x": 36,
+          "y": 757,
+          "text": "Rescue D2C · biaya 4% · Prioritas batch kritis 14 kg",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#8A3D0E",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Qty",
+          "x": 420,
+          "y": 737,
+          "text": "42 paket",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#8A3D0E",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R4 Kg",
+          "x": 420,
+          "y": 757,
+          "text": "12.6 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#8A3D0E",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R4 Prof",
+          "x": 724,
+          "y": 737,
+          "text": "Rp 680.400",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#8A3D0E",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R4 Unit",
+          "x": 724,
+          "y": 757,
+          "text": "Rp 16.200 / paket",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#8A3D0E",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R4 SlLbl",
+          "x": 36,
+          "y": 783,
+          "text": "Diskon paket penyelamatan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#8A3D0E",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R4 Track",
+          "x": 224,
+          "y": 789,
+          "width": 560,
+          "height": 4,
+          "props": {
+            "fill": "#EAD3BC",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R4 Fill",
+          "x": 224,
+          "y": 789,
+          "width": 280,
+          "height": 4,
+          "props": {
+            "fill": "#8A3D0E",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Val",
+          "x": 804,
+          "y": 782,
+          "text": "-15%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#8A3D0E",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 56
+        },
+        {
+          "type": "text",
+          "name": "Lim1 Lbl",
+          "x": 32,
+          "y": 832,
+          "text": "Batas kapasitas penggorengan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lim1 Val",
+          "x": 356,
+          "y": 832,
+          "text": "80 / jam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 76
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim1 Tr",
+          "x": 32,
+          "y": 858,
+          "width": 400,
+          "height": 4,
+          "props": {
+            "fill": "#DCE3E0",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim1 Fl",
+          "x": 32,
+          "y": 858,
+          "width": 160,
+          "height": 4,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lim2 Lbl",
+          "x": 464,
+          "y": 832,
+          "text": "Cadangan selisih timbang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lim2 Val",
+          "x": 788,
+          "y": 832,
+          "text": "8%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 76
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim2 Tr",
+          "x": 464,
+          "y": 858,
+          "width": 400,
+          "height": 4,
+          "props": {
+            "fill": "#DCE3E0",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim2 Fl",
+          "x": 464,
+          "y": 858,
+          "width": 214,
+          "height": 4,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "Tab 1",
+          "x": 928,
+          "y": 180,
+          "text": "Toko Online Live",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Tab 1 Bar",
+          "x": 928,
+          "y": 206,
+          "width": 110,
+          "height": 2,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Tab 2",
+          "x": 1064,
+          "y": 180,
+          "text": "Rapat 3 AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 13,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Tab 2 Cnt",
+          "x": 1138,
+          "y": 178,
+          "width": 38,
+          "height": 20,
+          "props": {
+            "fill": "#F1F5F3",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Tab 2 Cnt Text",
+              "x": 6,
+              "y": 4,
+              "text": "3/3",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#475569",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 26
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Tabs Hairline",
+          "x": 928,
+          "y": 207,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "St Name",
+          "x": 928,
+          "y": 226,
+          "text": "Dapur Direct · Kemang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "St Sub",
+          "x": 928,
+          "y": 246,
+          "text": "Pesan langsung · Tanpa komisi aplikasi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 12,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "St Live",
+          "x": 1318,
+          "y": 232,
+          "width": 90,
+          "height": 24,
+          "props": {
+            "fill": "#E6F4EE",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "St Live Text",
+              "x": 6,
+              "y": 4,
+              "text": "Live di Toko",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#065F46",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 78
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Promo Card",
+          "x": 928,
+          "y": 282,
+          "width": 480,
+          "height": 164,
+          "props": {
+            "fill": "#FEF4EA",
+            "cornerRadius": 12,
+            "stroke": "#EBC8A4",
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Promo Tag",
+          "x": 948,
+          "y": 300,
+          "width": 128,
+          "height": 24,
+          "props": {
+            "fill": "#8A3D0E",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Promo Tag Text",
+              "x": 6,
+              "y": 4,
+              "text": "Promo Hujan -15%",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#FFFFFF",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 116
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "Promo Left",
+          "x": 1258,
+          "y": 304,
+          "text": "Tersisa 42 paket",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#8A3D0E",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 130
+        },
+        {
+          "type": "text",
+          "name": "Promo Title",
+          "x": 948,
+          "y": 336,
+          "text": "Hujan Hemat 2-Pack",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 20,
+            "fill": "#8A3D0E",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Promo Desc",
+          "x": 948,
+          "y": 368,
+          "text": "2x Ayam Crispy + Nasi + Sambal Dasar hangat siap antar area Kemang.",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#8A3D0E",
+            "textAlign": "left",
+            "textAutoResize": "height"
+          },
+          "width": 440
+        },
+        {
+          "type": "text",
+          "name": "Promo Now",
+          "x": 948,
+          "y": 400,
+          "text": "Rp 57.800",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 22,
+            "fill": "#8A3D0E",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Promo Old",
+          "x": 1084,
+          "y": 408,
+          "text": "Rp 68.000",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q Head",
+          "x": 928,
+          "y": 474,
+          "text": "Batas Kuota Ojol & Direct",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q Meta",
+          "x": 1258,
+          "y": 475,
+          "text": "57 / 10 / 73 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 150
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 0",
+          "x": 928,
+          "y": 500,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q1 K",
+          "x": 928,
+          "y": 514,
+          "text": "ShopeeFood · Ayam Geprek Kilat",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 13,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q1 V",
+          "x": 1308,
+          "y": 514,
+          "text": "57 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 1",
+          "x": 928,
+          "y": 544,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q2 K",
+          "x": 928,
+          "y": 558,
+          "text": "GrabFood · RiceBowl Bento",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 13,
+            "fill": "#475569",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q2 V",
+          "x": 1308,
+          "y": 558,
+          "text": "10 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 2",
+          "x": 928,
+          "y": 588,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q3 K",
+          "x": 928,
+          "y": 602,
+          "text": "Web/WA Direct · Dapur Direct",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 13,
+            "fill": "#065F46",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q3 V",
+          "x": 1308,
+          "y": 602,
+          "text": "73 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#065F46",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 3",
+          "x": 928,
+          "y": 632,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4EAE7",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "WA Head",
+          "x": 928,
+          "y": 660,
+          "text": "Pesan Broadcast WhatsApp",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "WA Copy",
+          "x": 1328,
+          "y": 661,
+          "text": "Salin pesan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#065F46",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 80
+        },
+        {
+          "type": "rectangle",
+          "name": "WA Bar",
+          "x": 928,
+          "y": 690,
+          "width": 3,
+          "height": 74,
+          "props": {
+            "fill": "#065F46",
+            "cornerRadius": 2
+          }
+        },
+        {
+          "type": "text",
+          "name": "WA Quote",
+          "x": 944,
+          "y": 692,
+          "text": "Sore warga Kemang! Lagi hujan? Paket Hujan Hemat 2-Pack cuma Rp 57.800 (hemat 15%) langsung dari Dapur Direct Kemang. Stok terbatas 42 paket malam ini!",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#0F172A",
+            "textAlign": "left",
+            "lineHeight": 21,
+            "textAutoResize": "height"
+          },
+          "width": 464
+        }
+      ]
+    }
+  },
+  {
+    "command": "node.create",
+    "params": {
+      "type": "frame",
+      "name": "02: Open Warm Culinary Atelier (De-Boxed Alt)",
+      "x": 1520,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "props": {
+        "fill": "#FFFDF9",
+        "clip": true
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "name": "Topbar",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 60,
+          "props": {
+            "fill": "#FFFDF9",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Topbar Hairline",
+          "x": 0,
+          "y": 59,
+          "width": 1440,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Brand Mark",
+          "x": 32,
+          "y": 14,
+          "width": 32,
+          "height": 32,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 8
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand DS",
+          "x": 32,
+          "y": 22,
+          "text": "DS",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#FFFFFF",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 32
+        },
+        {
+          "type": "text",
+          "name": "Brand Title",
+          "x": 74,
+          "y": 19,
+          "text": "DAPUR-SWARM",
+          "props": {
+            "fontFamily": "Fraunces",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand Sep",
+          "x": 196,
+          "y": 19,
+          "text": "/",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 15,
+            "fill": "#E4DACB",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Brand Sub",
+          "x": 210,
+          "y": 21,
+          "text": "Kemang Hub · 14:30 WIB",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Ready Pill",
+          "x": 374,
+          "y": 18,
+          "width": 124,
+          "height": 24,
+          "props": {
+            "fill": "#E4F1EA",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Ready Pill Text",
+              "x": 6,
+              "y": 4,
+              "text": "Siap Dinner Rush",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#164A3B",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 112
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Mode Toggle",
+          "x": 884,
+          "y": 13,
+          "width": 128,
+          "height": 34,
+          "props": {
+            "fill": "#EFE8DC",
+            "cornerRadius": 999
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Mode Active",
+          "x": 887,
+          "y": 16,
+          "width": 62,
+          "height": 28,
+          "props": {
+            "fill": "#FFFDF9",
+            "cornerRadius": 999
+          }
+        },
+        {
+          "type": "text",
+          "name": "Mode Umum",
+          "x": 887,
+          "y": 22,
+          "text": "Umum",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 62
+        },
+        {
+          "type": "text",
+          "name": "Mode Teknis",
+          "x": 949,
+          "y": 22,
+          "text": "Teknis",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 60
+        },
+        {
+          "type": "text",
+          "name": "Btn Timbang",
+          "x": 1028,
+          "y": 22,
+          "text": "Timbang 22:00",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Btn Reset",
+          "x": 1136,
+          "y": 22,
+          "text": "Reset",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Primary CTA",
+          "x": 1192,
+          "y": 11,
+          "width": 216,
+          "height": 38,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 8
+          }
+        },
+        {
+          "type": "text",
+          "name": "CTA Label",
+          "x": 1192,
+          "y": 21,
+          "text": "Terapkan ke Toko & Dapur",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 13,
+            "fill": "#FFFFFF",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 216
+        },
+        {
+          "type": "rectangle",
+          "name": "Metrics Ribbon Bg",
+          "x": 0,
+          "y": 60,
+          "width": 1440,
+          "height": 98,
+          "props": {
+            "fill": "#F8F3EB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Metrics Hairline",
+          "x": 0,
+          "y": 157,
+          "width": 1440,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M1 Lbl",
+          "x": 32,
+          "y": 76,
+          "text": "Untung Malam Ini",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M1 Num",
+          "x": 32,
+          "y": 98,
+          "text": "Rp 2.039.700",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 24,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "M1 Lift",
+          "x": 224,
+          "y": 100,
+          "width": 166,
+          "height": 24,
+          "props": {
+            "fill": "#E4F1EA",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "M1 Lift Text",
+              "x": 6,
+              "y": 4,
+              "text": "+Rp 1.214.500 vs manual",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#164A3B",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 154
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "M1 Sub",
+          "x": 32,
+          "y": 132,
+          "text": "+Rp 36.435.000 / bulan per dapur",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "VDiv 1",
+          "x": 436,
+          "y": 78,
+          "width": 1,
+          "height": 66,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M2 Lbl",
+          "x": 464,
+          "y": 76,
+          "text": "Ayam Basi Terbuang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M2 Num",
+          "x": 464,
+          "y": 98,
+          "text": "0.6 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 24,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "M2 Drop",
+          "x": 568,
+          "y": 100,
+          "width": 62,
+          "height": 24,
+          "props": {
+            "fill": "#E4F1EA",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "M2 Drop Text",
+              "x": 6,
+              "y": 4,
+              "text": "-94.8%",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#164A3B",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 50
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "M2 Sub",
+          "x": 464,
+          "y": 132,
+          "text": "27.25 kg CO2e dicegah malam ini",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "VDiv 2",
+          "x": 772,
+          "y": 78,
+          "width": 1,
+          "height": 66,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M3 Lbl",
+          "x": 800,
+          "y": 76,
+          "text": "Beban Penggorengan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M3 Num",
+          "x": 800,
+          "y": 98,
+          "text": "79.5 / jam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 24,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "M3 Load",
+          "x": 958,
+          "y": 100,
+          "width": 56,
+          "height": 24,
+          "props": {
+            "fill": "#FFF0E6",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "M3 Load Text",
+              "x": 6,
+              "y": 4,
+              "text": "99.4%",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#8F4D27",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 44
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "M3 Track",
+          "x": 800,
+          "y": 135,
+          "width": 130,
+          "height": 5,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "M3 Fill",
+          "x": 800,
+          "y": 135,
+          "width": 128,
+          "height": 5,
+          "props": {
+            "fill": "#8F4D27",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "M3 Sub",
+          "x": 940,
+          "y": 130,
+          "text": "batas 80 / jam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "VDiv 3",
+          "x": 1126,
+          "y": 78,
+          "width": 1,
+          "height": 66,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "M4 Lbl",
+          "x": 1154,
+          "y": 76,
+          "text": "Status Hitung",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M4 Val",
+          "x": 1154,
+          "y": 101,
+          "text": "LP Optimal · 1.2 ms",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "M4 Link",
+          "x": 1154,
+          "y": 128,
+          "text": "Coba edit demo",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Right Soft Surface",
+          "x": 896,
+          "y": 158,
+          "width": 544,
+          "height": 742,
+          "props": {
+            "fill": "#F8F3EB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Split Vertical Hairline",
+          "x": 896,
+          "y": 158,
+          "width": 1,
+          "height": 742,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z1 Title",
+          "x": 32,
+          "y": 182,
+          "text": "Stok Chiller Kemang",
+          "props": {
+            "fontFamily": "Fraunces",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z1 Meta",
+          "x": 690,
+          "y": 184,
+          "text": "Total 70 kg · Susut 8%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 174
+        },
+        {
+          "type": "rectangle",
+          "name": "Ch1 Urgent",
+          "x": 32,
+          "y": 212,
+          "width": 266,
+          "height": 60,
+          "props": {
+            "fill": "#FFF0E6",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch1 Name",
+          "x": 46,
+          "y": 224,
+          "text": "Ayam (Batch Kritis)",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch1 Kg",
+          "x": 232,
+          "y": 223,
+          "text": "14 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#8F4D27",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 52
+        },
+        {
+          "type": "text",
+          "name": "Ch1 FootL",
+          "x": 46,
+          "y": 246,
+          "text": "Prioritas 1",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 11,
+            "fill": "#8F4D27",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch1 FootR",
+          "x": 184,
+          "y": 246,
+          "text": "tahan 16 jam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#8F4D27",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Ch2 Sambal",
+          "x": 314,
+          "y": 212,
+          "width": 266,
+          "height": 60,
+          "props": {
+            "fill": "#F8F3EB",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch2 Name",
+          "x": 328,
+          "y": 224,
+          "text": "Sambal Dasar",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch2 Kg",
+          "x": 514,
+          "y": 223,
+          "text": "28 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 52
+        },
+        {
+          "type": "text",
+          "name": "Ch2 FootL",
+          "x": 328,
+          "y": 246,
+          "text": "Bumbu",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch2 FootR",
+          "x": 466,
+          "y": 246,
+          "text": "tahan 36 jam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Ch3 Fresh",
+          "x": 596,
+          "y": 212,
+          "width": 268,
+          "height": 60,
+          "props": {
+            "fill": "#F8F3EB",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch3 Name",
+          "x": 610,
+          "y": 224,
+          "text": "Ayam (Batch Segar)",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch3 Kg",
+          "x": 798,
+          "y": 223,
+          "text": "28 kg",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 52
+        },
+        {
+          "type": "text",
+          "name": "Ch3 FootL",
+          "x": 610,
+          "y": 246,
+          "text": "Stok Segar",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Ch3 FootR",
+          "x": 750,
+          "y": 246,
+          "text": "tahan 48 jam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "ZDiv 1",
+          "x": 32,
+          "y": 286,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z2 Title",
+          "x": 32,
+          "y": 304,
+          "text": "Situasi Shift & Rapat 3 AI",
+          "props": {
+            "fontFamily": "Fraunces",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z2 Meta",
+          "x": 714,
+          "y": 306,
+          "text": "Hujan · Kurir -25%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 150
+        },
+        {
+          "type": "text",
+          "name": "Preset Cap",
+          "x": 32,
+          "y": 338,
+          "text": "Skenario cepat:",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Chip 1",
+          "x": 132,
+          "y": 331,
+          "width": 142,
+          "height": 28,
+          "props": {
+            "fill": "#1F1B17",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Chip 1 Text",
+              "x": 6,
+              "y": 4,
+              "text": "Hujan + Fryer Error",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#FFFFFF",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 130
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Chip 2 Bg",
+          "x": 282,
+          "y": 331,
+          "width": 102,
+          "height": 28,
+          "props": {
+            "fill": "#FFFDF9",
+            "cornerRadius": 999,
+            "stroke": "#E4DACB",
+            "strokeWeight": 1.0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Chip 2",
+          "x": 282,
+          "y": 338,
+          "text": "Ramai Gajian",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 102
+        },
+        {
+          "type": "rectangle",
+          "name": "Chip 3 Bg",
+          "x": 392,
+          "y": 331,
+          "width": 134,
+          "height": 28,
+          "props": {
+            "fill": "#FFFDF9",
+            "cornerRadius": 999,
+            "stroke": "#E4DACB",
+            "strokeWeight": 1.0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Chip 3",
+          "x": 392,
+          "y": 338,
+          "text": "Badai + Fryer Mati",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 134
+        },
+        {
+          "type": "text",
+          "name": "Input Lbl",
+          "x": 32,
+          "y": 370,
+          "text": "Catatan Kepala Dapur",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Input Hint",
+          "x": 594,
+          "y": 371,
+          "text": "Tulis kendala alat, cuaca, atau stok kritis",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 270
+        },
+        {
+          "type": "rectangle",
+          "name": "Composer Bg",
+          "x": 32,
+          "y": 392,
+          "width": 832,
+          "height": 92,
+          "props": {
+            "fill": "#F8F3EB",
+            "cornerRadius": 12,
+            "stroke": "#D5DFDA",
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "text",
+          "name": "Note Text",
+          "x": 48,
+          "y": 405,
+          "text": "Fryer #2 melambat saat hujan. Habiskan 14 kg ayam kritis sebelum pukul 21:30 WIB agar tidak terbuang.",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left",
+            "lineHeight": 20,
+            "textAutoResize": "height"
+          },
+          "width": 800
+        },
+        {
+          "type": "rectangle",
+          "name": "Composer Foot Line",
+          "x": 32,
+          "y": 438,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Composer Note",
+          "x": 48,
+          "y": 454,
+          "text": "Dibaca otomatis oleh 3 asisten AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Btn Run AI",
+          "x": 648,
+          "y": 445,
+          "width": 204,
+          "height": 32,
+          "props": {
+            "fill": "#E4F1EA",
+            "cornerRadius": 8
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lbl Run AI",
+          "x": 648,
+          "y": 454,
+          "text": "Jalankan Rapat 3 Asisten AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 204
+        },
+        {
+          "type": "rectangle",
+          "name": "ZDiv 2",
+          "x": 32,
+          "y": 500,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z3 Title",
+          "x": 32,
+          "y": 514,
+          "text": "Alokasi Porsi 4 Brand Virtual",
+          "props": {
+            "fontFamily": "Fraunces",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Z3 Meta",
+          "x": 634,
+          "y": 516,
+          "text": "182 porsi/paket · 34.4 kg ayam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 230
+        },
+        {
+          "type": "rectangle",
+          "name": "List Top",
+          "x": 32,
+          "y": 540,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Name",
+          "x": 36,
+          "y": 550,
+          "text": "Ayam Geprek Kilat",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Ch",
+          "x": 36,
+          "y": 569,
+          "text": "ShopeeFood · komisi 28%",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Qty",
+          "x": 420,
+          "y": 549,
+          "text": "57 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R1 Kg",
+          "x": 420,
+          "y": 569,
+          "text": "8.6 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R1 Prof",
+          "x": 724,
+          "y": 549,
+          "text": "Rp 239.400",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R1 Unit",
+          "x": 724,
+          "y": 569,
+          "text": "Rp 4.200 / porsi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R1 SlLbl",
+          "x": 36,
+          "y": 593,
+          "text": "Jatah minimal ShopeeFood",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R1 Track",
+          "x": 224,
+          "y": 599,
+          "width": 560,
+          "height": 4,
+          "props": {
+            "fill": "#DCE3E0",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R1 Fill",
+          "x": 224,
+          "y": 599,
+          "width": 280,
+          "height": 4,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "R1 Val",
+          "x": 804,
+          "y": 592,
+          "text": "25%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 56
+        },
+        {
+          "type": "rectangle",
+          "name": "R1 Line",
+          "x": 32,
+          "y": 620,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "R2 Name",
+          "x": 36,
+          "y": 630,
+          "text": "RiceBowl Bento",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R2 Ch",
+          "x": 36,
+          "y": 649,
+          "text": "GrabFood · komisi 24%",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R2 Qty",
+          "x": 420,
+          "y": 629,
+          "text": "10 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R2 Kg",
+          "x": 420,
+          "y": 649,
+          "text": "1.5 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R2 Prof",
+          "x": 724,
+          "y": 629,
+          "text": "Rp 89.000",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R2 Unit",
+          "x": 724,
+          "y": 649,
+          "text": "Rp 8.900 / porsi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "rectangle",
+          "name": "R2 Line",
+          "x": 32,
+          "y": 674,
+          "width": 832,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "R3 Name",
+          "x": 36,
+          "y": 684,
+          "text": "Dapur Direct",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R3 Ch",
+          "x": 36,
+          "y": 703,
+          "text": "Web/WA D2C · biaya 4% · Prioritas margin tertinggi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R3 Qty",
+          "x": 420,
+          "y": 683,
+          "text": "73 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#164A3B",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R3 Kg",
+          "x": 420,
+          "y": 703,
+          "text": "11.7 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R3 Prof",
+          "x": 724,
+          "y": 683,
+          "text": "Rp 1.058.500",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R3 Unit",
+          "x": 724,
+          "y": 703,
+          "text": "Rp 14.500 / porsi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 11,
+            "fill": "#5A534A",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "rectangle",
+          "name": "R4 Warm Row",
+          "x": 20,
+          "y": 728,
+          "width": 856,
+          "height": 84,
+          "props": {
+            "fill": "#FFF0E6",
+            "cornerRadius": 10
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Name",
+          "x": 36,
+          "y": 738,
+          "text": "Hujan Hemat 2-Pack",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#8F4D27",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Ch",
+          "x": 36,
+          "y": 757,
+          "text": "Rescue D2C · biaya 4% · Prioritas batch kritis 14 kg",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#8F4D27",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Qty",
+          "x": 420,
+          "y": 737,
+          "text": "42 paket",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#8F4D27",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R4 Kg",
+          "x": 420,
+          "y": 757,
+          "text": "12.6 kg ayam",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#8F4D27",
+            "textAlign": "center",
+            "textAutoResize": "height"
+          },
+          "width": 110
+        },
+        {
+          "type": "text",
+          "name": "R4 Prof",
+          "x": 724,
+          "y": 737,
+          "text": "Rp 680.400",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 15,
+            "fill": "#8F4D27",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R4 Unit",
+          "x": 724,
+          "y": 757,
+          "text": "Rp 16.200 / paket",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 11,
+            "fill": "#8F4D27",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 136
+        },
+        {
+          "type": "text",
+          "name": "R4 SlLbl",
+          "x": 36,
+          "y": 783,
+          "text": "Diskon paket penyelamatan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#8F4D27",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R4 Track",
+          "x": 224,
+          "y": 789,
+          "width": 560,
+          "height": 4,
+          "props": {
+            "fill": "#EAD3BC",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "R4 Fill",
+          "x": 224,
+          "y": 789,
+          "width": 280,
+          "height": 4,
+          "props": {
+            "fill": "#8F4D27",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "R4 Val",
+          "x": 804,
+          "y": 782,
+          "text": "-15%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#8F4D27",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 56
+        },
+        {
+          "type": "text",
+          "name": "Lim1 Lbl",
+          "x": 32,
+          "y": 832,
+          "text": "Batas kapasitas penggorengan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lim1 Val",
+          "x": 356,
+          "y": 832,
+          "text": "80 / jam",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 76
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim1 Tr",
+          "x": 32,
+          "y": 858,
+          "width": 400,
+          "height": 4,
+          "props": {
+            "fill": "#DCE3E0",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim1 Fl",
+          "x": 32,
+          "y": 858,
+          "width": 160,
+          "height": 4,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lim2 Lbl",
+          "x": 464,
+          "y": 832,
+          "text": "Cadangan selisih timbang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Lim2 Val",
+          "x": 788,
+          "y": 832,
+          "text": "8%",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 76
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim2 Tr",
+          "x": 464,
+          "y": 858,
+          "width": 400,
+          "height": 4,
+          "props": {
+            "fill": "#DCE3E0",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Lim2 Fl",
+          "x": 464,
+          "y": 858,
+          "width": 214,
+          "height": 4,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 99
+          }
+        },
+        {
+          "type": "text",
+          "name": "Tab 1",
+          "x": 928,
+          "y": 180,
+          "text": "Toko Online Live",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Tab 1 Bar",
+          "x": 928,
+          "y": 206,
+          "width": 110,
+          "height": 2,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Tab 2",
+          "x": 1064,
+          "y": 180,
+          "text": "Rapat 3 AI",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 13,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Tab 2 Cnt",
+          "x": 1138,
+          "y": 178,
+          "width": 38,
+          "height": 20,
+          "props": {
+            "fill": "#EFE8DC",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Tab 2 Cnt Text",
+              "x": 6,
+              "y": 4,
+              "text": "3/3",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#5A534A",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 26
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Tabs Hairline",
+          "x": 928,
+          "y": 207,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "St Name",
+          "x": 928,
+          "y": 226,
+          "text": "Dapur Direct · Kemang",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "St Sub",
+          "x": 928,
+          "y": 246,
+          "text": "Pesan langsung · Tanpa komisi aplikasi",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 12,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "frame",
+          "name": "St Live",
+          "x": 1318,
+          "y": 232,
+          "width": 90,
+          "height": 24,
+          "props": {
+            "fill": "#E4F1EA",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "St Live Text",
+              "x": 6,
+              "y": 4,
+              "text": "Live di Toko",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#164A3B",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 78
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Promo Card",
+          "x": 928,
+          "y": 282,
+          "width": 480,
+          "height": 164,
+          "props": {
+            "fill": "#FFF0E6",
+            "cornerRadius": 12,
+            "stroke": "#E8C6AE",
+            "strokeWeight": 1
+          }
+        },
+        {
+          "type": "frame",
+          "name": "Promo Tag",
+          "x": 948,
+          "y": 300,
+          "width": 128,
+          "height": 24,
+          "props": {
+            "fill": "#8F4D27",
+            "cornerRadius": 999
+          },
+          "children": [
+            {
+              "type": "text",
+              "name": "Promo Tag Text",
+              "x": 6,
+              "y": 4,
+              "text": "Promo Hujan -15%",
+              "props": {
+                "fontFamily": "IBM Plex Mono",
+                "fontWeight": 600,
+                "fontSize": 11,
+                "fill": "#FFFFFF",
+                "textAlign": "center",
+                "textAutoResize": "height"
+              },
+              "width": 116
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "Promo Left",
+          "x": 1258,
+          "y": 304,
+          "text": "Tersisa 42 paket",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#8F4D27",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 130
+        },
+        {
+          "type": "text",
+          "name": "Promo Title",
+          "x": 948,
+          "y": 336,
+          "text": "Hujan Hemat 2-Pack",
+          "props": {
+            "fontFamily": "Fraunces",
+            "fontWeight": 700,
+            "fontSize": 20,
+            "fill": "#8F4D27",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Promo Desc",
+          "x": 948,
+          "y": 368,
+          "text": "2x Ayam Crispy + Nasi + Sambal Dasar hangat siap antar area Kemang.",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#8F4D27",
+            "textAlign": "left",
+            "textAutoResize": "height"
+          },
+          "width": 440
+        },
+        {
+          "type": "text",
+          "name": "Promo Now",
+          "x": 948,
+          "y": 400,
+          "text": "Rp 57.800",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 22,
+            "fill": "#8F4D27",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Promo Old",
+          "x": 1084,
+          "y": 408,
+          "text": "Rp 68.000",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q Head",
+          "x": 928,
+          "y": 474,
+          "text": "Batas Kuota Ojol & Direct",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q Meta",
+          "x": 1258,
+          "y": 475,
+          "text": "57 / 10 / 73 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 500,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 150
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 0",
+          "x": 928,
+          "y": 500,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q1 K",
+          "x": 928,
+          "y": 514,
+          "text": "ShopeeFood · Ayam Geprek Kilat",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 13,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q1 V",
+          "x": 1308,
+          "y": 514,
+          "text": "57 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 1",
+          "x": 928,
+          "y": 544,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q2 K",
+          "x": 928,
+          "y": 558,
+          "text": "GrabFood · RiceBowl Bento",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 500,
+            "fontSize": 13,
+            "fill": "#5A534A",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q2 V",
+          "x": 1308,
+          "y": 558,
+          "text": "10 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 2",
+          "x": 928,
+          "y": 588,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q3 K",
+          "x": 928,
+          "y": 602,
+          "text": "Web/WA Direct · Dapur Direct",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 13,
+            "fill": "#164A3B",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "Q3 V",
+          "x": 1308,
+          "y": 602,
+          "text": "73 porsi",
+          "props": {
+            "fontFamily": "IBM Plex Mono",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#164A3B",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 100
+        },
+        {
+          "type": "rectangle",
+          "name": "Q Hair 3",
+          "x": 928,
+          "y": 632,
+          "width": 480,
+          "height": 1,
+          "props": {
+            "fill": "#E4DACB",
+            "cornerRadius": 0
+          }
+        },
+        {
+          "type": "text",
+          "name": "WA Head",
+          "x": 928,
+          "y": 660,
+          "text": "Pesan Broadcast WhatsApp",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 700,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left"
+          }
+        },
+        {
+          "type": "text",
+          "name": "WA Copy",
+          "x": 1328,
+          "y": 661,
+          "text": "Salin pesan",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 600,
+            "fontSize": 12,
+            "fill": "#164A3B",
+            "textAlign": "right",
+            "textAutoResize": "height"
+          },
+          "width": 80
+        },
+        {
+          "type": "rectangle",
+          "name": "WA Bar",
+          "x": 928,
+          "y": 690,
+          "width": 3,
+          "height": 74,
+          "props": {
+            "fill": "#164A3B",
+            "cornerRadius": 2
+          }
+        },
+        {
+          "type": "text",
+          "name": "WA Quote",
+          "x": 944,
+          "y": 692,
+          "text": "Sore warga Kemang! Lagi hujan? Paket Hujan Hemat 2-Pack cuma Rp 57.800 (hemat 15%) langsung dari Dapur Direct Kemang. Stok terbatas 42 paket malam ini!",
+          "props": {
+            "fontFamily": "DM Sans",
+            "fontWeight": 400,
+            "fontSize": 13,
+            "fill": "#1F1B17",
+            "textAlign": "left",
+            "lineHeight": 21,
+            "textAutoResize": "height"
+          },
+          "width": 464
+        }
+      ]
+    }
+  }
+]
